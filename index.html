@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yashavanth B N — Full Stack Developer</title>
+<meta name="description" content="Yashavanth B N, Computer Science engineering student at MIT Mysore and full stack developer building web platforms for campuses and businesses.">
+<meta property="og:title" content="Yashavanth B N — Full Stack Developer">
+<meta property="og:description" content="Campus platforms, logistics tools and civic tech, designed and shipped.">
+<meta name="theme-color" content="#050506">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23e50914'/%3E%3Cpath d='M9 8l7 9 7-9M16 17v8' stroke='white' stroke-width='3.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,100..125,400..900;1,100..125,400..900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#050506;--fg:#fff;--mute:#a3a3ab;--line:#ffffff1a;--card:#0f0f12;--card2:#17171b;--red:#e50914;--red-t:#ff2d3f;--glow:#e5091440;--ghost:#ffffff12;--h0:#1c1c20;--h1:#5c0d16;--h2:#98101d;--h3:#d01427;--h4:#ff3347;--mono:"JetBrains Mono",Consolas,monospace}
+[data-theme=light]{--bg:#f7f7f6;--fg:#0c0c0e;--mute:#55555e;--line:#0000001f;--card:#fff;--card2:#f0f0ef;--red-t:#cf0613;--glow:#e509142b;--ghost:#00000014;--h0:#e4e4e4;--h1:#f7b5ba;--h2:#ee7079;--h3:#e0313d;--h4:#b00410}
+*{box-sizing:border-box;margin:0}
+main{overflow-x:clip}
+html{overflow-x:clip;scroll-behavior:smooth;scroll-padding-top:96px;background:var(--bg)}
+body{font:400 16px/1.6 Archivo,"Segoe UI",Arial,sans-serif;color:var(--fg);background:radial-gradient(60vw 60vh at 100% 100%,var(--glow),transparent 70%) fixed,radial-gradient(40vw 50vh at 0 70%,var(--glow),transparent 70%) fixed,var(--bg);overflow-x:clip}
+a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}ul,ol{list-style:none;padding:0}
+svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+:focus-visible{outline:2px solid var(--red-t);outline-offset:3px;border-radius:6px}
+em{font-style:normal;color:var(--red-t)}
+.skip{position:fixed;left:16px;top:-60px;background:var(--red);color:#fff;padding:10px 16px;border-radius:8px;z-index:99}.skip:focus{top:16px}
+.wrap{width:min(1180px,100% - 48px);margin-inline:auto;padding-block:110px}
+.center{text-align:center}.center .lead{margin-inline:auto}
+h1,.big{font-weight:900;font-stretch:115%;line-height:1.04;letter-spacing:-.03em;text-wrap:balance}
+.big{font-size:clamp(2.3rem,5.4vw,4.3rem)}.slant{font-style:italic}
+.outline{color:transparent;-webkit-text-stroke:1.5px var(--mute)}
+.lead{color:var(--mute);max-width:54ch;margin-top:18px}
+h3{font-weight:800;font-stretch:108%;line-height:1.25}
+
+/* nav */
+.nav{position:fixed;z-index:50;top:16px;left:50%;translate:-50%;width:min(1180px,100% - 32px);height:62px;display:flex;align-items:center;gap:16px;padding:0 84px 0 14px;border:1px solid color-mix(in srgb,var(--red) 35%,transparent);border-radius:16px;background:linear-gradient(90deg,color-mix(in srgb,var(--red) 14%,color-mix(in srgb,var(--bg) 78%,transparent)),color-mix(in srgb,var(--bg) 78%,transparent) 60%);backdrop-filter:blur(16px)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;white-space:nowrap}
+.logo{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:var(--red);color:#fff;font-weight:900;box-shadow:0 4px 18px var(--glow)}
+.nav nav{display:flex;gap:2px;margin-left:auto}
+.nav nav a{font-size:.85rem;font-weight:600;color:var(--mute);padding:7px 11px;border-radius:9px;transition:.2s}
+.nav nav a:hover{color:var(--fg)}.nav nav a.on{color:var(--fg);background:color-mix(in srgb,var(--red) 28%,transparent)}
+.burger{display:none}
+.cord{position:absolute;right:20px;top:6px;width:44px;height:96px;touch-action:none;--p:0px}
+.string{position:absolute;left:21px;top:0;width:2px;height:calc(48px + var(--p));background:linear-gradient(#8b7a45,#e5c65b)}
+.bulb{position:absolute;left:12px;top:calc(46px + var(--p));width:20px;height:20px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff6c9,#e3b92e 55%,#8a6a10);box-shadow:0 0 18px #e3b92e80}
+.cord.back .string,.cord.back .bulb{transition:.5s cubic-bezier(.3,2.2,.5,1)}
+
+/* hero */
+.hero{position:relative;height:100svh;min-height:620px;overflow:hidden}
+#portrait{position:absolute;inset:0;width:100%;height:100%}
+.still{position:absolute;left:50%;bottom:0;translate:-50%;height:60%}
+.ghost{position:absolute;left:50%;top:52%;translate:-50% -50%;font-weight:900;font-stretch:125%;font-size:11vw;line-height:1;letter-spacing:.02em;color:transparent;-webkit-text-stroke:1px var(--ghost);user-select:none}
+.hero-top{position:absolute;inset:clamp(98px,14vh,130px) 20px auto;text-align:center;pointer-events:none}
+.kicker{font-size:.8rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--mute);margin-bottom:6px}
+h1{font-size:clamp(2.5rem,6.2vw,5rem)}
+.hero-bottom{position:absolute;left:50%;translate:-50%;bottom:44px;width:min(1240px,100% - 48px);padding-left:44px;display:flex;justify-content:space-between;align-items:end;gap:24px}
+.hero-bottom>div:first-child{max-width:310px}
+.social{display:flex;gap:18px;margin-top:10px;font-weight:700}.social a{display:flex;gap:7px;align-items:center}.social a:hover{color:var(--red-t)}
+.actions{display:flex;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:9px;font-weight:700;padding:12px 22px;border-radius:99px;border:1px solid var(--line);background:var(--card);white-space:nowrap;transition:.2s}
+.btn:hover{border-color:var(--red-t);transform:translateY(-2px)}.btn.red{background:var(--red);color:#fff;border-color:transparent;box-shadow:0 8px 34px var(--glow)}
+.btn.small{padding:8px 14px;font-size:.85rem}.btn.small svg{width:15px;height:15px}
+
+/* about */
+.about{display:grid;grid-template-columns:1.05fr 1fr;gap:64px;align-items:center}
+.about p{color:var(--mute);margin-top:16px;max-width:52ch}.rule{display:block;width:72px;height:3px;background:var(--red);margin-top:28px}
+.bento{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.tile{padding:22px;min-height:168px;border:1px solid var(--line);border-radius:18px;background:var(--card);display:flex;flex-direction:column;transition:.3s;position:relative}
+.tile>svg{box-sizing:content-box;padding:10px;border-radius:12px;color:var(--red-t);background:color-mix(in srgb,var(--red) 12%,transparent);margin-bottom:auto}
+.tile h3{margin-top:18px}.about .tile p{margin-top:4px;font-size:.9rem}
+.tile:hover{border-color:var(--red);transform:translateY(-4px);box-shadow:inset 3px 0 var(--red),0 14px 40px var(--glow)}
+.photo{grid-row:span 2;border-radius:18px;overflow:hidden;border:1px solid var(--red);box-shadow:0 14px 50px var(--glow);min-height:350px;position:relative}.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 20%}
+.wide{grid-column:1/-1;flex-direction:row;align-items:center;gap:18px;min-height:120px}.wide>svg{margin:0}.wide h3{margin:0}
+.hot{background:linear-gradient(140deg,#a80610,#e50914);color:#fff;border-color:transparent}.about .hot p{color:#fff}.hot>svg{color:#fff;background:#ffffff2b}
+
+/* coding */
+.panel{margin-top:44px;padding:28px;border:1px solid var(--line);border-top-color:var(--red);border-radius:20px;background:var(--card)}
+.panel-head,.who,.heat-head,.legend{display:flex;align-items:center}.panel-head,.heat-head{justify-content:space-between;gap:12px;flex-wrap:wrap}
+.who{gap:12px}.who svg{width:34px;height:34px}.who b,.who small{display:block;line-height:1.3}.who small,.note,.legend{color:var(--mute);font-size:.82rem}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:24px 0 30px}
+.stats div{display:flex;flex-direction:column;background:var(--card2);border-radius:14px;padding:18px}
+.stats dd{font-size:1.9rem;font-weight:900;line-height:1.1;font-variant-numeric:tabular-nums}.stats dt{color:var(--mute);font-size:.86rem;margin-top:4px}.first dd{color:var(--red-t)}
+.legend{gap:4px}.legend i,.heat i{border-radius:3px;background:var(--h0)}.legend i{width:11px;height:11px}
+.heat-scroll{overflow-x:auto;padding:14px 0 10px}
+.heat{display:grid;grid-auto-flow:column;grid-template-rows:repeat(7,1fr);gap:4px;min-width:760px}.heat i{aspect-ratio:1}
+i[data-l="1"]{background:var(--h1)!important}i[data-l="2"]{background:var(--h2)!important}i[data-l="3"]{background:var(--h3)!important}i[data-l="4"]{background:var(--h4)!important}
+
+/* skills */
+.marquee{overflow:hidden;margin-top:14px;mask:linear-gradient(90deg,transparent,#000 12% 88%,transparent)}.center+.marquee{margin-top:44px}
+.marquee div{display:flex;width:max-content;animation:mq 38s linear infinite}.marquee.rev div{animation-direction:reverse}
+.marquee span{display:flex;align-items:center;gap:9px;margin-right:12px;padding:9px 16px 9px 10px;border:1px solid var(--line);border-radius:12px;background:var(--card);font-weight:700;font-size:.9rem;white-space:nowrap}
+.marquee b{display:grid;place-items:center;min-width:28px;height:28px;padding:0 5px;border-radius:7px;font:600 .72rem var(--mono);background:var(--c);color:var(--k,#fff)}
+@keyframes mq{to{transform:translateX(-50%)}}
+.stack{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:44px}
+.stack article{padding:22px;border:1px solid var(--line);border-radius:16px;background:var(--card);transition:.25s}.stack article:hover{border-color:var(--red)}
+.stack ul,.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.stack li,.tags li{font-size:.85rem;font-weight:600;padding:5px 11px;border-radius:8px;background:var(--card2);border:1px solid var(--line)}
+
+/* projects */
+.builds{perspective:1200px;margin-top:56px;display:grid;gap:44px}
+.win{border:1px solid color-mix(in srgb,var(--red) 40%,var(--line));border-radius:18px;background:var(--card);overflow:hidden}
+.builds .win{width:min(920px,100%);margin-inline:auto;will-change:transform;box-shadow:0 20px 70px var(--glow)}
+.bar{display:flex;align-items:center;gap:7px;padding:12px 16px;background:var(--card2);border-bottom:1px solid var(--line);font:400 .76rem var(--mono)}
+.bar i{width:11px;height:11px;border-radius:50%;background:#ff5f57}.bar i+i{background:#febc2e}.bar i+i+i{background:#28c840}
+.bar span{margin-inline:auto}.bar small{font-size:.74rem;color:var(--mute)}
+.body{display:grid;grid-template-columns:1.15fr 1fr;gap:28px;padding:30px}.body h3{font-size:1.55rem}.body p{color:var(--mute);margin-top:10px}
+.code{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:18px;font:400 .8rem/1.75 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere}
+.code .k{color:var(--red-t)}.code .s{color:#5fb878}[data-theme=light] .code .s{color:#187a35}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.pill{display:inline-flex;align-items:center;gap:16px;margin-top:52px;padding:8px 8px 8px 24px;border:1px solid var(--red);border-radius:99px;font-weight:800;box-shadow:0 0 34px var(--glow)}
+.pill b{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--red);color:#fff;transition:.3s}.pill[aria-expanded=true] b{rotate:90deg}
+.more{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:40px}.more[hidden]{display:none}.more .body{display:block;padding:24px}.more h3{font-size:1.2rem}
+
+/* journey */
+.line{position:relative;margin-top:64px;--f:0}
+.line:before,.line:after{content:"";position:absolute;left:50%;top:0;width:2px;height:100%;margin-left:-1px;background:var(--line)}
+.line:after{background:var(--red);transform-origin:top;transform:scaleY(var(--f));box-shadow:0 0 14px var(--red)}
+.line li{position:relative;width:50%;padding:0 52px 60px 0;text-align:right}.line li:nth-child(even){margin-left:50%;padding:0 0 60px 52px;text-align:left}.line li:last-child{padding-bottom:0}
+.line li:before{content:"";position:absolute;z-index:1;right:-8px;top:6px;width:16px;height:16px;border-radius:50%;background:var(--red);border:4px solid var(--bg);box-shadow:0 0 0 1px var(--red),0 0 18px var(--red)}.line li:nth-child(even):before{right:auto;left:-8px}
+.line small{color:var(--red-t);font-weight:700}.line h3{font-size:1.35rem;margin:2px 0 6px}.line p{color:var(--mute)}
+
+/* events */
+.events{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;min-height:100vh}
+.count{display:flex;align-items:center;gap:18px;margin-top:28px;font-weight:700;line-height:1.35}.count b{font-size:3.6rem;font-weight:900;line-height:1}
+.fan{position:relative;height:560px}
+.ev{position:absolute;left:50%;top:50%;width:330px;height:212px;margin:-106px 0 0 -165px;padding:22px;border-radius:14px;border:1px solid var(--red);background:var(--cbg,#121216);color:var(--ck,#fff);display:flex;flex-direction:column;box-shadow:0 10px 36px #0008;overflow:hidden;backface-visibility:hidden}
+.ev:after{content:"";position:absolute;right:-50px;bottom:-50px;width:170px;height:170px;border-radius:50%;border:26px solid currentColor;opacity:.12}
+.ev b{font-size:1.7rem;font-weight:900;font-stretch:115%;line-height:1.05;margin-top:auto}.ev span{font-size:.88rem;margin-top:6px}.ev i{font:600 .8rem var(--mono)}
+
+/* gallery */
+.flow{position:relative;height:clamp(260px,42vw,470px);margin-top:48px;perspective:1300px;touch-action:pan-y}
+.shot{position:absolute;left:50%;top:0;width:min(62%,680px);height:100%;padding:0;border-radius:20px;overflow:hidden;border:1px solid var(--line);background:var(--card);transition:transform .6s cubic-bezier(.2,.8,.2,1),opacity .6s,filter .6s;text-align:left}
+.shot img{width:100%;height:100%;object-fit:cover;object-position:left top;display:block}
+.shot span{position:absolute;inset:auto 0 0;padding:60px 22px 18px;color:#fff;font-weight:800;font-size:1.15rem;background:linear-gradient(transparent,#000d)}
+.shot.cur{border-color:var(--red);box-shadow:0 20px 80px var(--glow)}
+.flow-ctl{display:flex;justify-content:center;align-items:center;gap:18px;margin-top:26px;font-variant-numeric:tabular-nums}.flow-ctl button{width:44px;height:44px;border:1px solid var(--line);border-radius:50%;font-size:1.4rem;line-height:1;background:var(--card)}.flow-ctl button:hover{border-color:var(--red)}
+
+/* contact */
+.contact{display:grid;grid-template-columns:1.1fr 1fr;gap:64px;align-items:center}.contact .outline{display:block}
+.open{display:inline-flex;align-items:center;gap:9px;margin-top:26px;font-weight:700}.open i{width:9px;height:9px;border-radius:50%;background:#28c840;box-shadow:0 0 12px #28c840}
+.cards{display:grid;gap:12px}.card{display:flex;align-items:center;gap:16px;width:100%;text-align:left;padding:18px 20px;border:1px solid var(--line);border-radius:14px;background:var(--card);transition:.2s}.card:hover{border-color:var(--red);transform:translateX(4px)}
+.card span{flex:1;min-width:0}.card b,.card small{display:block;overflow-wrap:anywhere}.card small{color:var(--mute);font-size:.82rem}.mail{padding-block:24px}.mail b{font-size:1.12rem}
+.send{display:flex;justify-content:space-between;align-items:center;padding:20px 22px;border-radius:14px;background:var(--red);color:#fff;font-weight:800;transition:.2s}.send:hover{background:#c40711}
+.foot{display:flex;justify-content:space-between;padding-block:28px 36px;border-top:1px solid var(--line);color:var(--mute);font-size:.88rem}
+.float{position:fixed;z-index:40;left:20px;bottom:20px;width:46px;height:46px;display:grid;place-items:center;border-radius:50%;background:var(--red);color:#fff;box-shadow:0 0 0 6px var(--glow)}
+
+.js .reveal{opacity:0;transform:translateY(34px);transition:opacity .8s,transform .8s cubic-bezier(.2,.8,.2,1)}.js .reveal.in{opacity:1;transform:none}
+
+@media(min-width:701px) and (max-width:1240px){.hero-bottom>div:first-child{max-width:230px}}
+@media(max-width:1020px){
+ .nav nav{position:absolute;top:72px;left:0;right:0;display:none;flex-direction:column;padding:12px;border-radius:16px;border:1px solid var(--line);background:var(--bg)}
+ .nav.show nav{display:flex}.nav nav a{padding:12px 16px;font-size:1rem}
+ .burger{display:grid;gap:7px;margin-left:auto;padding:12px}.burger i{width:22px;height:2px;background:var(--fg);transition:.2s}
+ .show .burger i:first-child{transform:translateY(4.5px) rotate(45deg)}.show .burger i:last-child{transform:translateY(-4.5px) rotate(-45deg)}
+ .about,.events,.contact{grid-template-columns:1fr;gap:44px}.events{min-height:0}
+}
+@media(max-width:700px){
+ .wrap{width:calc(100% - 36px);padding-block:72px}
+ .nav{padding-right:66px}.cord{right:10px}
+ .hero-bottom{flex-direction:column;align-items:stretch;gap:18px;padding-left:0;bottom:26px;width:calc(100% - 36px)}.hero-bottom>div:first-child{max-width:none}.actions .btn{flex:1;justify-content:center}
+ .stats,.stack,.more,.body{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.panel{padding:18px}.body{padding:22px}
+ .bento{grid-template-columns:1fr}.photo{min-height:0;aspect-ratio:4/5;order:-1}.tile{min-height:140px}
+ .line:before,.line:after{left:8px}.line li,.line li:nth-child(even){width:100%;margin:0;padding:0 0 44px 38px;text-align:left}.line li:before,.line li:nth-child(even):before{left:0;right:auto}
+ .fan{height:400px}.ev{width:230px;height:150px;margin:-75px 0 0 -115px;padding:16px}.ev b{font-size:1.2rem}.ev span{font-size:.76rem}
+ .shot{width:84%}.float{display:none}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}.js .reveal{opacity:1;transform:none}}
+</style>
+<script>
+document.documentElement.classList.add('js');
+try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}
+</script>
+</head>
+<body>
+<a class="skip" href="#about">Skip to content</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></symbol>
+    <symbol id="i-code" viewBox="0 0 24 24"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></symbol>
+    <symbol id="i-cap" viewBox="0 0 24 24"><path d="m2 9 10-5 10 5-10 5zM6 11.5V16c3 3 9 3 12 0v-4.500"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.500 8 8 9 4.500-1 8-4 8-9V6zM9 12l2 2 4-4"/></symbol>
+    <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></symbol>
+    <symbol id="i-rocket" viewBox="0 0 24 24"><path d="M12 15 9 12c1-5 4-9 11-9 0 7-4 10-9 11zM9 12H5l2-4h4M12 15v4l4-2v-4M5 16c-1 1-2 4-2 5 1 0 4-1 5-2"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><path d="M3 6h18v12H3zM3 7l9 7 9-7"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><path d="M9 9h11v11H9zM5 15H4V4h11v1"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6"/></symbol>
+    <symbol id="i-gh" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 2a10 10 0 0 0-3.200 19.500c.5.1.7-.2.7-.5v-1.700c-2.800.6-3.400-1.200-3.400-1.200-.4-1.100-1.100-1.500-1.100-1.500-.9-.6.1-.6.1-.6 1 .1 1.500 1 1.500 1 .9 1.500 2.300 1.100 2.900.8.1-.6.300-1.100.6-1.300-2.200-.3-4.600-1.100-4.600-5 0-1.100.4-2 1-2.700-.1-.2-.4-1.300.1-2.600 0 0 .8-.3 2.700 1a9.400 9.400 0 0 1 5 0c1.900-1.300 2.700-1 2.700-1 .5 1.300.2 2.400.1 2.600.6.700 1 1.600 1 2.700 0 3.900-2.300 4.700-4.600 5 .4.300.7.900.7 1.900V21c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/></symbol>
+    <symbol id="i-in" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M4 9h3.500v11H4zM5.700 3.500a2 2 0 1 1 0 4 2 2 0 0 1 0-4zM10 9h3.300v1.600c.6-1 1.800-1.900 3.500-1.900 3.500 0 4.200 2.200 4.200 5.200V20h-3.500v-5.400c0-1.300 0-2.900-1.800-2.900s-2.100 1.400-2.100 2.800V20H10z"/></symbol>
+  </defs>
+</svg>
+
+<header class="nav" id="nav">
+  <a class="brand" href="#home"><span class="logo" aria-hidden="true">Y</span>Yashavanth B N</a>
+  <button class="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu"><i></i><i></i></button>
+  <nav id="menu" aria-label="Main">
+    <a href="#home">Home</a><a href="#about">About</a><a href="#coding">Coding</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#journey">Journey</a><a href="#events">Events</a><a href="#gallery">Gallery</a><a href="#contact">Contact</a>
+  </nav>
+  <button class="cord" type="button" aria-label="Switch to light mode" title="Pull for light mode"><span class="string"></span><span class="bulb"></span></button>
+</header>
+
+<main>
+<section class="hero" id="home" data-section>
+  <div class="ghost" aria-hidden="true">PORTFOLIO</div>
+  <noscript><img class="still" src="assets/yashavanth.webp" alt="Yashavanth B N"></noscript>
+  <canvas id="portrait" role="img" aria-label="Portrait of Yashavanth B N drawn in particles"></canvas>
+  <div class="hero-top">
+    <p class="kicker">Yashavanth B N • Mysuru, India</p>
+    <h1>Full Stack <em>Developer</em></h1>
+  </div>
+  <div class="hero-bottom">
+    <div>
+      <p>B.E. CSE student building campus platforms, logistics tools and civic tech.</p>
+      <p class="social">
+        <a href="https://github.com/bnyashavanth-prog" target="_blank" rel="noopener"><svg><use href="#i-gh"/></svg>GitHub</a>
+        <a href="https://www.linkedin.com/in/yashavanth-bn-b42926342" target="_blank" rel="noopener"><svg><use href="#i-in"/></svg>LinkedIn</a>
+      </p>
+    </div>
+    <div class="actions">
+      <a class="btn red" href="#projects">View Projects <span aria-hidden="true">→</span></a>
+      <a class="btn" href="resume.html"><svg><use href="#i-file"/></svg>Resume</a>
+    </div>
+  </div>
+</section>
+
+<section class="wrap about" id="about" data-section>
+  <div class="reveal">
+    <h2 class="big">Turning ideas into <em class="slant">products people use.</em></h2>
+    <span class="rule"></span>
+    <p>I'm Yashavanth, a third-year Computer Science and Engineering student at Maharaja Institute of Technology Mysore, and a designer-cum-developer from Bannur.</p>
+    <p>I like software with a real user waiting for it: the student chasing a no-due certificate, the placement officer running a drive, the resident reporting a broken street.</p>
+  </div>
+  <div class="bento reveal">
+    <article class="tile wide"><svg><use href="#i-code"/></svg><div><h3>Full Stack Development</h3><p>React, Next.js, TypeScript, Node.js, NestJS, PostgreSQL</p></div></article>
+    <figure class="photo"><img src="assets/yashavanth.webp" width="720" height="900" alt="Yashavanth B N in a light blue blazer, arms crossed, in a lit corridor"></figure>
+    <article class="tile"><svg><use href="#i-cap"/></svg><h3>B.E. CSE, MIT Mysore</h3><p>Third year, 8.1 CGPA</p></article>
+    <article class="tile"><svg><use href="#i-shield"/></svg><h3>CISO at YVB&amp;Co</h3><p>Security architecture and engineering</p></article>
+    <article class="tile"><svg><use href="#i-bolt"/></svg><h3>Hackathon regular</h3><p>HackMysuru, HACKVERSE, Ideathon</p></article>
+    <a class="tile hot" href="#projects"><svg><use href="#i-rocket"/></svg><h3>5 products live</h3><p>See what I've built</p></a>
+  </div>
+</section>
+
+<section class="wrap" id="coding" data-section>
+  <div class="reveal">
+    <h2 class="big">Code. Commit. <em>Build.</em></h2>
+    <p class="lead">A look at my GitHub over the past year.</p>
+  </div>
+  <div class="panel reveal">
+    <div class="panel-head">
+      <span class="who"><svg><use href="#i-gh"/></svg><span><b>GitHub</b><small>@bnyashavanth-prog</small></span></span>
+      <a class="btn small" href="https://github.com/bnyashavanth-prog" target="_blank" rel="noopener">View profile <svg><use href="#i-arrow"/></svg></a>
+    </div>
+    <dl class="stats">
+      <div class="first"><dd>97</dd><dt>Contributions in the last year</dt></div>
+      <div><dd id="active-days">20</dd><dt>Active days</dt></div>
+      <div><dd id="repos">11</dd><dt>Public repositories</dt></div>
+      <div><dd>5</dd><dt>Products live</dt></div>
+    </dl>
+    <div class="heat-head"><b>Contribution activity</b><span class="legend">Less <i data-l="0"></i><i data-l="1"></i><i data-l="2"></i><i data-l="3"></i><i data-l="4"></i> More</span></div>
+    <div class="heat-scroll" tabindex="0" role="img" aria-label="GitHub contribution calendar, December 2025 to December 2026"><div class="heat" id="heat"></div></div>
+    <p class="note">Contribution data as of 23 December 2026</p>
+  </div>
+</section>
+
+<section class="wrap" id="skills" data-section>
+  <div class="center reveal">
+    <h2 class="big">My <em>Tech Stack.</em></h2>
+    <p class="lead">The tools I use to take an idea to production.</p>
+  </div>
+  <div class="marquee" aria-hidden="true"><div id="mq1"></div></div>
+  <div class="marquee rev" aria-hidden="true"><div id="mq2"></div></div>
+  <div class="stack reveal">
+    <article><h3>Languages</h3><ul><li>TypeScript</li><li>Python</li><li>C</li><li>C++</li></ul></article>
+    <article><h3>Frontend</h3><ul><li>React</li><li>Next.js</li><li>Tailwind CSS</li><li>HTML</li><li>CSS</li></ul></article>
+    <article><h3>Backend</h3><ul><li>Node.js</li><li>NestJS</li><li>FastAPI</li></ul></article>
+    <article><h3>Database</h3><ul><li>PostgreSQL</li><li>MongoDB</li></ul></article>
+    <article><h3>Cloud &amp; Tools</h3><ul><li>Git</li><li>GitHub</li><li>Docker</li><li>AWS</li><li>Vercel</li></ul></article>
+    <article><h3>Spoken languages</h3><ul><li>English</li><li>Kannada</li><li>Hindi</li></ul></article>
+  </div>
+</section>
+
+<section class="wrap" id="projects" data-section>
+  <div class="center reveal">
+    <h2 class="big">Things I've <em>Built.</em></h2>
+    <p class="lead">Scroll through. The project in focus comes forward.</p>
+  </div>
+  <div class="builds" id="builds"></div>
+  <div class="center"><button class="pill" id="more-btn" type="button" aria-expanded="false" aria-controls="more"><span>View more projects</span><b><svg><use href="#i-arrow"/></svg></b></button></div>
+  <div class="more" id="more" hidden></div>
+</section>
+
+<section class="wrap" id="journey" data-section>
+  <div class="center reveal">
+    <h2 class="big">Milestones &amp; <em>Journey.</em></h2>
+    <p class="lead">From first HTML page to products in production.</p>
+  </div>
+  <ol class="line" id="line">
+    <li class="reveal"><small>Year 1</small><h3>Foundations</h3><p>Started B.E. in Computer Science and Engineering. HTML, CSS, C and C++, finishing the year with an 8.0 CGPA.</p></li>
+    <li class="reveal"><small>Year 2 · 2025</small><h3>Into hackathons</h3><p>Took part in HACKVERSE, Escape X and Ideathon at MIT Mysore. Learned to build fast and explain clearly.</p></li>
+    <li class="reveal"><small>2026</small><h3>HackMysuru 1.0</h3><p>Built MysuruDrishti with team Code Breakers, so residents can see whether a civic complaint was really fixed.</p></li>
+    <li class="reveal"><small>Year 3 · Now</small><h3>Shipping, and CISO at YVB&amp;Co</h3><p>Leading security architecture while launching campus portals, placement and logistics platforms.</p></li>
+    <li class="reveal"><small>Next</small><h3>An internship</h3><p>Looking for a team where I can work on cloud-native systems that are secure by design.</p></li>
+  </ol>
+</section>
+
+<section class="wrap events" id="events" data-section>
+  <div class="reveal">
+    <h2 class="big">Events <span class="outline">that Shaped</span> My Journey.</h2>
+    <p class="lead">Hackathons and technical events where I learned teamwork, quick problem-solving and pitching an idea.</p>
+    <p class="count"><b>4</b><span>Hackathons and<br>technical events</span></p>
+  </div>
+  <div class="fan" id="fan" aria-hidden="true"></div>
+</section>
+
+<section class="wrap" id="gallery" data-section>
+  <div class="center reveal">
+    <h2 class="big">Products In <em>Motion.</em></h2>
+    <p class="lead">Screens from the platforms that are live today.</p>
+  </div>
+  <div class="flow" id="flow" role="group" aria-roledescription="carousel" aria-label="Product screenshots"></div>
+  <div class="flow-ctl"><button type="button" id="prev" aria-label="Previous screenshot">‹</button><span id="pos" aria-live="polite">1 / 5</span><button type="button" id="next" aria-label="Next screenshot">›</button></div>
+</section>
+
+<section class="wrap contact" id="contact" data-section>
+  <div class="reveal">
+    <h2 class="big">Let's Build <span class="outline">Something</span> Great.</h2>
+    <p class="lead">Have a project, an internship opening or an idea to talk through? Write to me.</p>
+    <p class="open"><i></i>Open to opportunities</p>
+  </div>
+  <div class="cards reveal">
+    <button class="card mail" id="copy" type="button"><span><small>Email</small><b>bnyashavanth@gmail.com</b><small id="copied" aria-live="polite">Click to copy</small></span><svg><use href="#i-copy"/></svg></button>
+    <a class="card" href="https://github.com/bnyashavanth-prog" target="_blank" rel="noopener"><svg><use href="#i-gh"/></svg><span><small>GitHub</small><b>bnyashavanth-prog</b></span><svg><use href="#i-arrow"/></svg></a>
+    <a class="card" href="https://www.linkedin.com/in/yashavanth-bn-b42926342" target="_blank" rel="noopener"><svg><use href="#i-in"/></svg><span><small>LinkedIn</small><b>Yashavanth B N</b></span><svg><use href="#i-arrow"/></svg></a>
+    <a class="send" href="mailto:bnyashavanth@gmail.com?subject=Hello%20Yashavanth">Send me an email <svg><use href="#i-arrow"/></svg></a>
+  </div>
+</section>
+</main>
+
+<footer class="wrap foot"><span>© 2026 Yashavanth B N</span><a href="#home">Back to top ↑</a></footer>
+<a class="float" href="mailto:bnyashavanth@gmail.com" aria-label="Email Yashavanth"><svg><use href="#i-mail"/></svg></a>
+
+<script>
+// Generated data: particle portrait (124x151 brightness grid) and GitHub activity snapshot.
+window.PORTRAIT={w:124,h:151,d:"..........................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................ffgff..................................................................................................................ea887789889acegh.........................................................................................................id986677666655555aeikkk....................................................................................................j97545566555555444457eotv..................................................................................................ha6565556665444443344446glz................................................................................................b66565566665544433345444469wz.............................................................................................wc766555555666533554444443344krv...........................................................................................uc777766655444443343343333334358du.........................................................................................ld77667777545554434344553334443335ei........................................................................................b66655677677665555644455444555433379........................................................................................7767666766666654444555665555555433347.......................................................................................6665555566666654444555665544455544347......................................................................................65554444565555654454555444444434444346......................................................................................55668533445767764455554444454443344334......................................................................................57a896443477767555665566677776654443335.....................................................................................58a8a75555678898788778bcdeeedbb97554334....................................................................................447a899989899a99989989egijjjjihgec864334....................................................................................44698bfdddcba9bcaabddgiijkkkjjiihgb74434....................................................................................55689ikhggebabccceghijjjklllkjjjiid96533....................................................................................558abmokhhebbcdeghijkkkklmmmlkjjjigc8654....................................................................................68abelqmigdccefhijkkklllmonnlkjjjigeb964....................................................................................7bddfjpniedddeghijkkllmmnonmlkjjjigeda75....................................................................................afhggjnmjfddefgijkklllmnnnnmlkjjiihfeb75....................................................................................bhjjjmmlifedefhijklllmmnnmmmlkjjiihgfc86....................................................................................dilmppmjigeefghijllllmnnoonmlkjiiiihfda7....................................................................................gloqtrmihgffghhijlmmlnoopppomljiiiiigdb9....................................................................................hmpsvsmifeefgghhiklllnooonoonlkjiiiiheca....................................................................................imquvslea999aadegikkkmmlkjigeffggihhhedb....................................................................................imrvurh96557779behijjkkjigeb88abceghhfdb....................................................................................imtvtof98accbaaabdghjkjjhggefgggfdcfggdb...................................................................................aimtvtnfbbcdeecba9adgkljigfeefghihgddghdb8.................................................................................aaimtusleb99aacfea87bhnnkigdbaceffhhgdghdbbc...............................................................................hhbgmuusjd9e654bija97bhlmkjidb559addghhhhddihf..............................................................................baeemturgcbc9a79jjea8bhkllkjffa8aiabfhiihchljg..............................................................................aciemuupgfkncaceggda9cilllkjheehigfegijihdjnmi..............................................................................9hdcluuogggeaabdeedabhjlllkkjigghhhgijjihempmi..............................................................................9ja9kuuohgfeddefffdalkjmlllkllllkkjjjjjihelomj..............................................................................ci98gtupiggggfgghgcbljkmmlklmmlkkkkkkkjiheimlk..............................................................................eg88esvqjigghiiiigabmjlmmmklnonmlllllljihgjlli..............................................................................fg88gqutmkhhiijjjdagpjloommlmoooommmmlkihilkkf..............................................................................ef98fosuoljhijjjg9fhhhjnnlmmlmmopoonmlkjgilkkd..............................................................................ddabbnrvtnihijkjc78a8afjidhllmklorqonlkiggkljb..............................................................................agahalpsuoghijjic98645ahif9gmokjloponmkifglkia..............................................................................9hd9ajopqmfghiihdcb867bgijilnnlhknonnlkiefkkf9...............................................................................egcegoonjefghhgedb879ffceegkmmjilmmmlkidhkkd.................................................................................hgbemnlhefggeb98878cgfeeddegghijlllkkhcilh...................................................................................baejmjheefd97679abdfhiihfebaagjkkkkjg9ab.....................................................................................adijigfefd9856789abceffedc77djkkkjhf999.....................................................................................abhigggeeecfa67cgiiiikihfec7dkkkjigd99.......................................................................................bfigffeeffhea89cghilnjiikjcgkkjhhgc9a.......................................................................................adhhfeeefggebabcdeehikkkllhikjhhhea9a.......................................................................................abghheddeffdccccbaadgjllllijkjhigc99.........................................................................................adghfddccdddfffdbcgjlmllkjjjjhhe999.........................................................................................abfffddcbbcefgfffgjjkllligiiigeb999.........................................................................................aadeeddcbbbcdccdgghiiiiihfghgdb899...........................................................................................adfdddcbcaaa9acfddfeddeedeedb8ba9...........................................................................................ackeedbaba8889ab9abbbbccbdbbacfa9...........................................................................................9aljgdc89a8788888899aaaa9babdgf99...........................................................................................88kjigdaaa9777676788888999bfhhhc87..........................................................................................77hkiggeca87665556676689acgiiijlb6..........................................................................................5aklhgfeedb97666666778abdgijjiopk6..........................................................................................6inmhfeedcbaa988889aabdfgiijjjtpnc..........................................................................................dhpniedddcaa99999abcdfghijkkknwpnj..........................................................................................kgpojecbbba9899aacdfghiijkkkluwpnme........................................................................................dogmuifcbabbaaabdfghhijjkklkksxvoonm......................................................................................59pohgvqdbbbbbbbcceghhijkklllkpxxsoonnn...................................................................................459oroifqvocbcccdddefhijkllllllmwxwooonnopjd.............................................................................5447borqnjhkvtndeeeeeefhhijklllmlkvxwtnoonnoponki.........................................................................57acegnrrqmkkgsvukfgggfgghijkllmmlkvxxwpnnnnooppnkkllk....................................................................6agigedinqqpllkhnvvtjgggghijkklmmmljvyxxunnnnnoopoomllmlkl...............................................................66ajmkjhfgkmqqnmlkjjtvvtihhhhijklmmmkivyyxxrnnnonoopooommmljkllh..........................................................877gomllkifjjmqommllkiovvvrhhhhijklllihuyyyxwonnooooopooonnmkijklljf......................................................998clomllllghkkmpmmmmlkjluwvvohhiijjkjhiuxyyyxuonnoooooonljlnmkiikllllkk.................................................999bflnommmmmjehjjmmmmmmllkkrwwvunjjjkjifgtwyyyyyronnooooolkllmnmkiiklllllllll............................................acfhknoonnmmmmmibcdeimlmmmmlllowwtnomkkkjhmwtpwyyyxpoonnooonnmmnnnmkiikkllllllllll........................................cimonmmmnnnmlmmmmlga8cikkllmmlllmvvpnlonkjkuyxuoowyyvoooonnnnnnnnnnnmkhikkllmmmmlllllll..................................9cjoooonmllmmmllmmmmljgiljjjjklmlmmltrqomlrjguxxxytnpwyroooonooonnnnnnnmkhijkllmmmmlllmmmmll..............................9ajooooonnmllllllmmmmlkijlkjjkjjkklmnosppppookhxyyyyxrlowoooooooooonnnnnnmkhijklmmmmmmmmmmmmmlllm...........................hnooooooonmllllllmmmlkjkklkjjkkkjjklotrpqpppnnjxyyyyyxoimnooooooooonnnnonljhikllmlmmmmmmmmmmmmllmn.........................looonnnoomlmmlllmmmmmkgjklkkjkkkkjkkkovvrqqponqhyyyyzyxrjlnooooooooonnnnnmljhjklmmlmnnnnnmmmmmmlnnn.........................pmmnmmmnmkjkmmllmmmmmkdjklkkkkkkkkkjknvvvrrppprfyyyyyyxrnmoooooooooonnnonlkiijklmmmnnnnnnnmmmnlmnnon.......................qpokllllmmkkhknmmmmmmmlciklkkkkkkkkkjkmtwwvsrnpslnwyyyywrpmnoooooooonnnonmljiijklmnnooonnnmmmnmlnnoon.......................qpomikkklllliemnmmmmmmlcgklkkkkkkkkkkklrwxxutrponmxyyyyvrpnoooooooooonnnnlliijklmnoooooonnnnnnlmnooon.......................qpomkjkkkklmkdgommmmmmleeklkkkklkklkkklowxxwuwvqnqyyyyxvsonooooooooonnnnmlkiiklmnoooonnnnnnnnnlnooonll.....................qqpommkkkkllmkdbmmmmmmmmhcklllkkllllkkklnvxxxwvvqntyyyywurnnoooooooonnnnnmlihjkmnoppoonnnnnnnnmmooonlmm.....................noponmkjkklmmleahnmmmmmmjbilllkkllllllllntwxxxvtqpxyyzywtqnnooooooooonnnmljiijlnoopponnnnnnnnomnoonlmmm....................pnnnonmlkkklmmlfadmmmmmmmkcglllkllllllkllmswxxxvspsyzzzyvtnnnooooooooonnnlliijkmnoppponnnnnnnnnmoonlmmllm...................konnnnmllkllmmmgabjmmmnnnledkllllllllllllmpwxxxwrpwyzzyxurmnnoooooooonnomlkiijlmooppoonmnnnnnonnoomnlkmnn...................nollmmlllkklmmmhbahlnnnnnmgbiklllllllllllmovxxxvrryzzzywsqmnnooooonnnnoolkjijklnoppponmmnnnnnomnoonlknooo..................kqomjhklllmklmmmjb9glnnnnnnibgklllllllllllmnuxxxuqvyzzzyvromnnonooonnnlnnlkijklmnoppponmmmmnnonnnnnkmnoooon.................pqonnlghkklkklmmkb9gmnnnnnmkdcklmlllllllllmmsxxxspyyzzzyuqnmnnnnonnnnlcgghgggklmnoppoonmmmnnoomnnmknooooonn................9pqonmlkhfjkljllmkb9gmnnnnnmlhbilmlmmlllllmmmqxxxsrzyyzyxspmnnnnonmmlmjbdefghcflmnopponnmlmnoonmnmlnooonnnon................aqqponljiieilkilmlc9flmnnnnmlkdflmmmmmlmllmmmowxxstzzyyyxromnnnnonlieedbcddeegginnopponmllmnnnlmlloonnnnooonl...............drqpnnlkjgieglikmlc9flmnnnnmllidlmmmmmmlllmmmnvxytvzzzyywpnmnoooonlidcbbcccdbimhmooppomllmmnnmmklnnnnnoooooom...............irpnkjijkjeiegjhlld8flmnnnmmlllgjmmmmmmmmlmmmntxyuwzzzyyvommnnnnnnmkebbccccceinmkooppomllmmnnlklmmnnnoooooonn...............lqponljiikkejghekld8flmnnnmmlllkgmmmmmmmmmlmmnrxyuxzzzyysolnnnnnnnnmhbbcdddbhkmnlmoppnllmmnnlkllmmnnnooooooonf..............oqponmlkjjjlhkidhke8fkmnnmmmllmmglmmmmmmmmlmmnpxyuyzzyyxromnnnnnnnnmkcbdddcehlmnnjoppnllmmnnjkklmnnnooooooooni..............qpoonlkkklllmikicke8fklmnmmmmmmniimmmmmmmmmmmnpxyuzzyyywomlnnnnnnnmmmccdddchjlmmnmmpomkmnnnljjlmmnnnonnooooook.............crponnmlkklllmmjjcie8fklmmmmmmnnnlemmmmmmmmmmmnovyvzzyyyvollnnnnnnnmmnbcdecfhjkklkkjoonmnnnnlilmmnnnonoooooooom.............fqponmlkkkkllmmmidfd8fkklllmmmnnnmckmmmmmmmlmmnouxwzzyyytnlmnnnnnnmmnladegehiklllmmnooppnmmniklmnnnnonoooooooon.............hqoonmljjklllmmmmfcc8fkkkllllmmmmmegmmmmmmmlmmnotxwzzyyysnkmnnnnnnmmnkijjkkklmmmmnnoooppnmmliklmmnnnnnooooooonn.............krpooonmlkllmmmmmlbb8fjkkkllllmmmmgblmmmmmmmmmnorxyzyyyxrmkmnnnnnmmmnkklkllklllmmnnoooppnmmkikmmmnnoooooonnnnnn.............ooliihijkklllmmmnmfa9fjkkllllmmmmmjaknmmmmmlmmnorxyyzyywpmkmmnnnnmmnmlllllllllmmmnnoopppnmniillmnnoononnnnnnoon.............momlkihhjkkkllmmnmha9fjkkklllmmmmmlbfmnmmmmlmmnoqxyyyyyvollmnnnnmmmnmmllmmmmllmmmnnooooommmiklmnnnnnnnnnnnnnoon............7lpooonnlkllllllmnmga9fjkkkkllllllmmfbmnmmmmlmmmnqxyyyyytnklmnnnmmlnnmmmmmmmmmmmmmmnnooooommhkmmmmmnnnnnnooooonn............8nqpponlkkkllmmllmmj9afjkkkllllllmmljajnnmmmmmmmnpwyyyzyrnklmnnnmllnlmmmmllmmllmmnnnnoooonnlgkllllmnnnnnnnnoonnn............gpmlkkllllkklmmmmmmmc9fjkkkllllklllmldemnmmmmmmmnpwyyyzyqnklmmmmmlmnllmmmmnnnnnnnnnnnnooonnjhijklmmmllmmnnoooonn............ionmlkjjkllllmmmnnnmf8fjkkkkkkkllllmmhalmmmmmmmmnovyyzzxqmjllmnmllmmllmmmmmmmmmnnmnnnnooonnihijlmmmmnooooooooonn............drqpponmlklllmmmnnnng8fjkkkkkkklllmmmkbhmnmmmmmmmovyyzzwpljllmmmllmmmllmmmmmmmmmmmmnnnoonnnfhjkllmnnnnnnooooooon............gqponmkkjklllmmmnnnni8fjkkkkjjkkklllllebmmmmmmmmmntyyzzvokkklmmllmmlmmmmmnnnmmmmmnnnnnonmnkgkklmmnmnnnnoooooooon............lponnmlkkkkllmnnnnnnj8gjkkkkjjjkkllllmi9jmmmmmmmmnsyyyytnjkklmmllmlmmmmmmmmmnnnmnnnnnnonmmhikllmmmmnoooooooooonnn..........8oqpppoonmllllmnnnnnnmagjkkjjjjjjkkklllkaemmmmmmmmnryyyxtmikllllklmlmmnmmmmnnnnnnnnnnnnonmlefjklllmmnooooooonnnnnn..........eqnkjjllllllllmmnkpomlcgjkjjjjiijkklllllfalmmmmmmmnpxyywrliklllkklmllmmnmmmnnnnnmmmmmnnnmlhbeiklllmnnooooonnnnnnnn..........hqmllkijkllmmlmmnilnjhfhkkkjiiiijkkkkllljaimnmmmmmnowyyxqljkkllkkmlllmmnnnmmnmmmmmmmmnnnmkcbghjklmmnnnnnmnnnooooon..........iqpponnllklooljlmkgiijiikkkjihhhijjkkkkkkccmnmmmmmnnvyyxqkjklllkklkllmmnnnnmmmmmmmmmmmmnlhafhijklmmnnnnnnoooooooon..........lqpponmllhkmnlhiikiehijjkkkjihghiijjkkkkkg9jnnmlmmnntyyxqjjkkllkklkllmnnnnnnnnnmmmmmmmmnjcbfhjkklmmmnnooooooooooon..........oqpnmlkklidjjhiihijheehklkjjhgfghiijjkkkkjbemnmllmnnryywpjjkklkklkkllmnnmmmmnmmmmmllllmnh8bfhjklmmmmmnooooooooooon..........qqponmlkllideghhhjkkkihjlkjhhgffhiiijjkkkkealmmmmmmnpyywoijjklkklkkllmnnmlllmmmmmmllkllnh7cegjklmmmmnnnoooooooooon.........crpppomlllmopkedegjkllkjijkihggffghhiijjkkkh9gmmmmmmnowywnijkkkklkkllmmmmlkkkkllkllkkjkkmi7deikllmmmmnnooooooooooon.........frpoonmllgklooihdcfijkkjiiijihfeefhhhhiijkkjcakmmmmmnnvyulijjkkkljkllmmmmllkjjjjihjjjjjjlj9fgkkllmmmmnoooooooooooon.........iqponmlklhfiihijiihfehjjjiijkjidefggghhijjkkf8hmmmmmnntytjijkkkkkjllllllllljiiijigiiiihikicggjkklmmmnnnnnoooooooooo.........mqppomllllicehiiiklliefijkkjklkfdeffghhijjkki9cmmmlmmnrysiijkkklijlmmmmmnmkihhhihghhhghhhcadejkklmmmmnnnnnnooooooon.........pqpoonnnmmlkhdegiklllkihjllkjkljdeeefghhiijjjc7kmmllmnpxrhijlllnnnoopppppplhhggggggggfefc69cejjkllmmmnnnoooooooooon.........qpooonmmllllllkfehkkkjihikllkjkkhdddefghhijjjg7dlmmllmntpmnnoopppppppppppppigggghiijjifa54dfijjkkllmmnnnoooooooooon........brpoommmmmmmmiinoigfhjiiiiikllkjjieccdefghiijkja7jmmlkjijnooooopppppppppppppmiiiiijjkkjjha7hjjjjkklllmmnnoooooooonnn.........rpolmmmmlmmmkgjjijiefhiijjiklkjihhdbcdefghiijkd5clmjeccekoppoooopoopppppppookjjjjjjkkjjjgajmnnmmmlllmmnnnnnoooooonn.........rqomklklllllmighijjjgdhjkkjjjkjihhgcbcdefghijkhfjmjhjjklmoopppooooopoopppooomkkkkjkkkkjig9hklmmmmlllllllmmnoooooooo.........rnihjkklllmmmmlhghjlmiehkkkjijjihghfbbdeghhiikmppoiglmlmnooooppoooopooppoopoollkkkkkkkkjh9fgijkllljhhhiiiklnooooooo.........pkjmllnnmkjjijlmjgloomkhklmlkjjjiijjeciooomjhnopppkhlnlkmoooooooooooooopoopoomlllkjkkkkjiaefhikkighjkmnonmmnnoooooo.........qpqomnlkjkmmkmnllnnonmnooonnnnnnnnoonnpoonnjkoopqokjnoniloooooooooooooopoopponmlllkkkkkjjcefgiihijkllmnoonnmnnooooo.........rqpnnkkjmmmkkmkllonmmmnnnnnnnnnnnnomnooonnmioonopokknonilonnnnnooooooooooooopomlllkkkkkjjcdfhhggfjmmnnooonnnnoooooo.........rqnolkglkllhnjljnnllmlmmnmmnnmnnnnmnooonnnjloollpolnoonjlonnnnnonnoooooooooopqmllkkjjkkji9cffefabjlmnnnoooooooooooo.........qpomkejjkkgklkjknmkkllmmmmmmmmnnnlmoonnnnlinnokjnnnnoomilonnnnnnnnnooooooooooqmlkkjjijjih7bgfilljgefimnonooooooooon.........qookhgjjkhfmlkgmnlkkllmllmmmmmnmlmnnnnnnnilnnnjjlmnnnnljmnnnnnnnnnnnonnnnoooopllkjjiiiiig7dfegjlllljffknoooooooooon..........olidjjkjehllhjmmkkkllllllllmmlklnnnmmnnkknnnmjjlmnnnmkkmnnnmmmnnnnnnnnnnnnnnnlkkjiiiihfgjjigfhmmjhilmjkmnoooooooon..........piehjkkgejlkflnkjkkllllllllmlklmnnmmmmljmnnnljkmmnnmmklmnnnmmmmnnnnnnnnnnnnmmkkkjihgilkllnnnmkmomkgfimnnooooooooon..........oddkjkjdhklghmmkjkklkkkkkllljkmnmllmmmilnnnmkjlmnmmllkmmmmnmmmmmmmmmmnnnmmlllkkkjiiijjlnnnoonllnonnlgfhlnoooooooon..........lcjijkgeikjekmljjkkkkkkkklkjkmmmmlmmljjnnnnmkjmmnmlkklmmmmmmmmmmmmmllmnmllkjjjjjkmonnmllonnnnnllnooonkggjmooooooon..........mkihkjdgjkeglmljjkkkkkjkkkjjlmmmlllljjmnnnnljkmmmlkkllmmmmmmmmmlmlljddhlkkjiefhmnlmnlmlklonnnnnmlnoonnmjhjnoooooo...........niehkhchjjdjmljikkkkkjkkkjjkmmllklkiilnnmmmkjlmmlkklllmmmmmmmmmllkh77ihhlkjhehgionlmmlkjjlnnnmnnmmmnnnoolijnooooo...........ogehjdeijfgkmkjjjkkkjjkjijklmllkkkjikmmmmmlkklmllkllmmmmmmmlllllkh75egiilkljgiieipmklmlkiiknnnnnnnmmnnooomklnooo............njhhhcgjidjlljijkkkjjkjiijlllkkkkjikmmmmlllklmmklllllmmmmmmllllljb68ihfllgdhiknmfjplkmmmlihimmmnnonnmnnooomlnooo............lmihdehjffklkjjjkkjjjjiijklkkjkkjijkmmmllkkklllkllllllmmlmlmllllia87ehhiklfdgcglolmoklmmmljghmllmnooononnoonmooo.............ojfeghiehkkjjjjkjjjjiijkkkkjjjjijkllllllkklllkkllllllmmlmlmlllljc9ahkgiijnljhdchmnnnlkllmliehnkklmnooonnooonoo..............pjfgfhgfikjijjjjjjjiijkkkjjjjjijjklllkkkkkkkkllllllllmmllllllkhecdfloihhhimoomhcdhloomlkllkhdhnmkklmnooooooooo..............ojgffgghijjiijjjjiiijjkkjjjjjiijjklkkkkkkkkkklllllllllllkjhfdbbhkjilomhghghknpomfbdinoomlllkhdhnomlklmnoooooo...............llgedefhiiiijjjjiiiijjkjjjjjjiijkkkkkkkkkkkkkllllllllkjhfbdhjiehkjgjnpmhggfgjmopolfchmpoommlkgdgmoomlllmnoooo........."};
+window.ACTIVITY={start:"2025-12-21",levels:"00000000000000000000000000000000000000000000000000000000000000000000000000000000000100200003000020000000000000000000100000000000000000000000000000000000000000000000000000000100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000100000400443001022010001000000000000000000000000000000030040000000000000000010000000000000000000200000"};
+</script>
+<script>
+(() => {
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const root = document.documentElement;
+const GH = 'https://github.com/bnyashavanth-prog/';
+
+/* ---------- Content: edit these lists to change the site ---------- */
+const PROJECTS = [
+  { name: 'No-Due Portal', file: 'NoDuePortal.tsx', kind: 'Campus SaaS', text: 'Replaces the paper no-due process. Departments sign off online, dues are tracked automatically and students download a PDF certificate.', tags: ['React', 'Node.js', 'Tailwind CSS'], users: 'students', live: 'https://noc-portal-self.vercel.app/' },
+  { name: 'UdyogaMITra', file: 'UdyogaMITra.tsx', kind: 'Team project', text: 'Campus placement platform for MIT Mysore that connects students with recruiters, from company drives to application tracking. Built with the YVB&Co team.', tags: ['React', 'Full stack', 'Placements'], users: 'recruiters', live: 'https://mit-place-pro-five.vercel.app/' },
+  { name: 'MRF Research Portal', file: 'ResearchPortal.tsx', kind: 'Research platform', text: 'Runs research administration in one place: RAC reviews, progress reports, publications and examinations.', tags: ['Node.js', 'Full stack', 'Research'], users: 'researchers', live: 'https://mitm-rd.vercel.app/' },
+  { name: 'SS Build', file: 'FleetTracker.tsx', kind: 'Fleet logistics', text: 'Book sand, stone and other construction materials, then follow the truck with live GPS. Includes an admin portal for staff.', tags: ['React', 'Node.js', 'GPS tracking'], users: 'builders', live: 'https://ss-builds.vercel.app/' },
+  { name: 'Pandulipi', file: 'Pandulipi.tsx', kind: 'Manuscript scanning', text: 'Scans fragile manuscripts, stitches the images, relights them in 3D to bring out faded writing, and shows the text beside the page.', tags: ['TypeScript', 'React', 'FastAPI', 'WebGL'], users: 'archivists', live: 'https://pandulipi-lilac.vercel.app', src: GH + 'PANDULIPI' }
+];
+const MORE = [
+  { name: 'MysuruDrishti', file: 'civic.py', kind: 'HackMysuru 1.0', text: 'Civic complaints with proof. A field worker must add an after photo before the resident sees an issue as fixed.', tags: ['Python', 'Maps', 'AI review'], src: GH + 'TEAM-CB001-submission' },
+  { name: 'AcadOps ERP', file: 'acadops.sql', kind: 'Private', text: 'College ERP covering admissions, academics, attendance, assessments and exams.', tags: ['PostgreSQL', 'Full stack'] },
+  { name: 'The Echo Forest', file: 'server.js', kind: 'Game', text: 'A 3D parkour game for the browser, with a real-time Node.js server.', tags: ['HTML', 'Node.js', 'Socket.IO'], src: GH + 'GAME-MANIA' },
+  { name: 'ERP Website', file: 'index.html', kind: 'Early project', text: 'One of my first projects: a site for uploading attendance and marks.', tags: ['HTML', 'CSS'], src: GH + 'ERP.website' }
+];
+const EVENTS = [
+  { name: 'HackMysuru 1.0', year: '2026', text: 'Civic governance track, team Code Breakers', bg: '#e50914', k: '#fff' },
+  { name: 'HACKVERSE', year: '2025', text: 'Inter-college hackathon, Dept. of CSE, MITM', bg: '#f4f1ea', k: '#111' },
+  { name: 'Escape X', year: '2025', text: 'Technical event, Dept. of CSE, MITM', bg: '#17171c', k: '#fff' },
+  { name: 'Ideathon', year: '2025', text: 'Idea-pitching event, Dept. of CSE, MITM', bg: '#ffd9dc', k: '#4a0309' }
+];
+const SHOTS = [['nodue', 'No-Due Portal'], ['udyoga', 'UdyogaMITra'], ['mrf', 'MRF Research Portal'], ['ssbuild', 'SS Build'], ['pandulipi', 'Pandulipi']];
+const TECH = [['TS', 'TypeScript', '#3178c6'], ['Re', 'React', '#61dafb', '#08242c'], ['N', 'Next.js', '#444'], ['No', 'Node.js', '#3c873a'], ['Ne', 'NestJS', '#d6153f'], ['Py', 'Python', '#ffd343', '#1d3a56'], ['Pg', 'PostgreSQL', '#336791'], ['Mo', 'MongoDB', '#10803f'], ['Tw', 'Tailwind CSS', '#0c7f9e'], ['Dk', 'Docker', '#1a6fc4'], ['aws', 'AWS', '#ff9900', '#221500'], ['Git', 'Git', '#c93a1c'], ['C++', 'C++', '#00599c'], ['H5', 'HTML', '#c4401c'], ['▲', 'Vercel', '#333']];
+
+/* ---------- Render ---------- */
+const icon = n => `<svg><use href="#i-${n}"/></svg>`;
+const links = p => `<div class="links">${p.src ? `<a class="btn small" href="${p.src}" target="_blank" rel="noopener">${icon('code')}Source</a>` : ''}${p.live ? `<a class="btn small red" href="${p.live}" target="_blank" rel="noopener">Live site ${icon('arrow')}</a>` : ''}</div>`;
+const card = (p, code) => `<article class="win"><div class="bar"><i></i><i></i><i></i><span>${p.file}</span><small>${p.kind}</small></div><div class="body"><div><h3>${p.name}</h3><p>${p.text}</p><ul class="tags">${p.tags.map(t => `<li>${t}</li>`).join('')}</ul>${code ? '' : links(p)}</div>${code ? `<div><div class="code" aria-hidden="true"><span class="k">import</span> { ship } <span class="k">from</span> <span class="s">"./yashavanth"</span>;
+
+ship({
+  name: <span class="s">"${p.name}"</span>,
+  for: <span class="s">"${p.users}"</span>,
+  live: <span class="k">true</span>
+});</div>${links(p)}</div>` : ''}</div></article>`;
+$('#builds').innerHTML = PROJECTS.map(p => card(p, true)).join('');
+$('#more').innerHTML = MORE.map(p => card(p)).join('');
+$('#more-btn').onclick = e => {
+  const b = e.currentTarget, open = b.getAttribute('aria-expanded') !== 'true';
+  b.setAttribute('aria-expanded', open); $('#more').hidden = !open;
+  $('span', b).textContent = open ? 'Show fewer projects' : 'View more projects';
+};
+const chips = a => a.map(([s, n, c, k]) => `<span><b style="--c:${c};${k ? `--k:${k}` : ''}">${s}</b>${n}</span>`).join('');
+$('#mq1').innerHTML = chips([...TECH, ...TECH]);
+const shifted = [...TECH.slice(7), ...TECH.slice(0, 7)];
+$('#mq2').innerHTML = chips([...shifted, ...shifted]);
+
+const levels = window.ACTIVITY.levels;
+$('#heat').innerHTML = [...levels].map((l, i) => {
+  const d = new Date(window.ACTIVITY.start + 'T00:00:00Z'); d.setUTCDate(d.getUTCDate() + i);
+  return `<i data-l="${l}" title="${d.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' })}"></i>`;
+}).join('');
+$('#active-days').textContent = [...levels].filter(l => l > 0).length;
+fetch('https://api.github.com/users/bnyashavanth-prog').then(r => r.ok ? r.json() : null).then(u => { if (u && u.public_repos) $('#repos').textContent = u.public_repos; }).catch(() => {});
+
+/* ---------- Nav ---------- */
+const nav = $('#nav'), burger = $('.burger');
+const menu = open => { nav.classList.toggle('show', open); burger.setAttribute('aria-expanded', open); };
+burger.onclick = () => menu(!nav.classList.contains('show'));
+$('#menu').onclick = e => { if (e.target.closest('a')) menu(false); };
+addEventListener('keydown', e => { if (e.key === 'Escape') menu(false); });
+
+/* ---------- Particle portrait ---------- */
+const cv = $('#portrait'), cx = cv.getContext('2d'), P = window.PORTRAIT;
+const pts = [];
+for (let r = 0; r < P.h; r++) for (let c = 0; c < P.w; c++) {
+  const ch = P.d[r * P.w + c];
+  if (ch !== '.') pts.push({ c, r, l: parseInt(ch, 36) / 35, x: 0, y: 0, vx: 0, vy: 0, red: Math.random() < .012, k: .035 + Math.random() * .05 });
+}
+let W, H, dpr, img, px, cell, ox, oy, buckets = [], raf = 0, visible = true, started = false;
+const mouse = { x: -1e4, y: -1e4 };
+const BUCKETS = 12;
+function sortTones() {
+  const light = root.dataset.theme === 'light';
+  buckets = Array.from({ length: BUCKETS + 1 }, () => []);
+  for (const p of pts) {
+    let t = light ? Math.pow(1 - p.l, 1.25) : Math.pow(p.l, 1.1) + .05;
+    const fade = Math.min(1, (P.h - p.r) / (P.h * .3));
+    t = Math.max(0, Math.min(1, t)) * fade;
+    if (p.red && fade > .4) buckets[BUCKETS].push(p);
+    else buckets[Math.min(BUCKETS - 1, Math.floor(t * BUCKETS))].push(p);
+  }
+}
+function scatter() { for (const p of pts) { const a = Math.random() * 6.283, d = Math.sqrt(Math.random()) * Math.max(W, H) * .6; p.x = W / 2 + Math.cos(a) * d; p.y = H / 2 + Math.sin(a) * d; p.vx = p.vy = 0; } }
+function burst(f) { if (calm) return; for (const p of pts) { const a = Math.random() * 6.283, s = Math.random() * f; p.vx += Math.cos(a) * s; p.vy += Math.sin(a) * s; } wake(); }
+function size() {
+  dpr = Math.min(1.5, devicePixelRatio || 1);
+  W = cv.clientWidth; H = cv.clientHeight; cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+  img = cx.createImageData(cv.width, cv.height); px = new Uint32Array(img.data.buffer);
+  const small = W < 700, top = $('.hero-top').offsetTop + $('.hero-top').offsetHeight + 4, bottom = small ? $('.hero-bottom').offsetHeight + 36 : 0;
+  cell = Math.min((H - top - bottom) / P.h, W * (small ? .94 : W < 1240 ? .34 : .5) / P.w);
+  ox = (W - cell * P.w) / 2; oy = H - bottom - cell * P.h;
+  if (!started) { started = true; if (!calm) scatter(); }
+  if (calm) for (const p of pts) { p.x = ox + p.c * cell; p.y = oy + p.r * cell; }
+  wake();
+}
+let lastFrame = 0, first = true;
+function frame(now) {
+  raf = 0; let moving = 0;
+  const steps = Math.max(1, Math.min(60, Math.round((now - lastFrame) / 16.7))); lastFrame = now;
+  const R = 74, R2 = R * R;
+  if (!calm) for (let n = first ? 1 : steps; n--;) { moving = 0; for (const p of pts) {
+    const dx = ox + p.c * cell - p.x, dy = oy + p.r * cell - p.y;
+    p.vx = (p.vx + dx * p.k) * .8; p.vy = (p.vy + dy * p.k) * .8;
+    const mx = p.x - mouse.x, my = p.y - mouse.y, d2 = mx * mx + my * my;
+    if (d2 < R2) { const d = Math.sqrt(d2) || 1, f = (1 - d / R) * 5; p.vx += mx / d * f; p.vy += my / d * f; }
+    p.x += p.vx; p.y += p.vy;
+    if (Math.abs(p.vx) + Math.abs(p.vy) > .04) moving++;
+  } }
+  first = false;
+  // Write pixels directly: far cheaper than 11,000 fillRect calls.
+  const light = root.dataset.theme === 'light', s = Math.max(1, Math.round(cell * .74 * dpr)), w = cv.width, h = cv.height;
+  px.fill(0);
+  buckets.forEach((b, i) => {
+    if (!i) return;
+    const alpha = Math.round((i === BUCKETS ? .9 : (i + .5) / BUCKETS) * 255);
+    const color = ((alpha << 24) | (i === BUCKETS ? 0x3f2dff : light ? 0x111111 : 0xffffff)) >>> 0; // ABGR
+    for (const p of b) {
+      const x = Math.round(p.x * dpr), y = Math.round(p.y * dpr);
+      if (x < 0 || y < 0 || x + s > w || y + s > h) continue;
+      for (let r = 0; r < s; r++) { const o = (y + r) * w + x; px.fill(color, o, o + s); }
+    }
+  });
+  cx.putImageData(img, 0, 0);
+  if (moving && visible) wake(); else first = true; // resting: next wake starts fresh
+}
+function wake() { if (!raf) raf = requestAnimationFrame(frame); }
+const hero = $('.hero');
+hero.addEventListener('pointermove', e => { const r = cv.getBoundingClientRect(); mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top; wake(); });
+hero.addEventListener('pointerleave', () => { mouse.x = mouse.y = -1e4; wake(); });
+new IntersectionObserver(e => { visible = e[0].isIntersecting; if (visible) wake(); }).observe(hero);
+sortTones(); size(); addEventListener('resize', size);
+if (document.fonts) document.fonts.ready.then(size);
+
+/* ---------- Pull-cord theme switch ---------- */
+const cord = $('.cord'); let y0 = null, pull = 0, dragged = false;
+function label() { const next = root.dataset.theme === 'dark' ? 'light' : 'dark'; cord.setAttribute('aria-label', `Switch to ${next} mode`); cord.title = `Pull for ${next} mode`; }
+function flip() {
+  root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+  try { localStorage.setItem('theme', root.dataset.theme); } catch (e) {}
+  label(); sortTones(); burst(90); wake();
+}
+const setPull = v => { pull = v; cord.style.setProperty('--p', v + 'px'); };
+cord.addEventListener('pointerdown', e => { y0 = e.clientY; dragged = false; cord.classList.remove('back'); cord.setPointerCapture(e.pointerId); });
+cord.addEventListener('pointermove', e => { if (y0 === null) return; setPull(Math.max(0, Math.min(70, e.clientY - y0))); if (pull > 6) dragged = true; });
+const drop = () => { if (y0 === null) return; y0 = null; cord.classList.add('back'); if (dragged && pull > 24) flip(); setPull(0); };
+cord.addEventListener('pointerup', drop); cord.addEventListener('pointercancel', drop);
+cord.addEventListener('click', () => { if (dragged) { dragged = false; return; } cord.classList.remove('back'); setPull(26); setTimeout(() => { cord.classList.add('back'); setPull(0); }, 110); flip(); });
+label();
+
+/* ---------- Events fan ---------- */
+const fan = $('#fan'), COPIES = 5;
+fan.innerHTML = Array.from({ length: COPIES }, () => EVENTS).flat().map(e => `<div class="ev" style="--cbg:${e.bg};--ck:${e.k}"><i>${e.year}</i><b>${e.name}</b><span>${e.text}</span></div>`).join('');
+const evs = $$('.ev', fan), n = evs.length; let spin = 0, fanOn = false, fanRaf = 0, last = 0;
+function drawFan() {
+  const rx = fan.clientWidth < 420 ? 70 : 130, ry = fan.clientHeight * .33;
+  evs.forEach((el, i) => {
+    const a = ((i + spin) % n) / n * Math.PI * 2, near = (Math.cos(a) + 1) / 2;
+    el.style.transform = `translate(${(Math.cos(a) * rx).toFixed(1)}px,${(Math.sin(a) * ry).toFixed(1)}px) rotate(${(Math.sin(a) * 16).toFixed(1)}deg) scale(${(.42 + near * .58).toFixed(3)})`;
+    el.style.zIndex = Math.round(near * 100); el.style.opacity = (.25 + near * .75).toFixed(2);
+  });
+}
+function turn(t) { const dt = Math.min(50, t - last); last = t; spin = (spin + dt * .00075) % n; drawFan(); fanRaf = fanOn ? requestAnimationFrame(turn) : 0; }
+drawFan(); addEventListener('resize', drawFan);
+if (!calm) new IntersectionObserver(e => { fanOn = e[0].isIntersecting; if (fanOn && !fanRaf) { last = performance.now(); fanRaf = requestAnimationFrame(turn); } }).observe(fan);
+
+/* ---------- Gallery ---------- */
+const flow = $('#flow'); let cur = 0;
+flow.innerHTML = SHOTS.map(([f, t]) => `<button class="shot" type="button"><img src="assets/${f}.webp" alt="${t} screenshot" loading="lazy" width="960" height="645"><span>${t}</span></button>`).join('');
+const shots = $$('.shot', flow);
+function go(i) {
+  const m = shots.length; cur = (i + m) % m;
+  shots.forEach((el, j) => {
+    let d = j - cur; if (d > m / 2) d -= m; if (d < -m / 2) d += m; const a = Math.abs(d);
+    el.style.transform = `translateX(calc(-50% + ${d * 34}%)) translateZ(${-a * 190}px) rotateY(${d * -16}deg)`;
+    el.style.zIndex = 10 - a; el.style.opacity = [1, .5, .2][a] ?? 0; el.style.filter = a ? 'brightness(.6)' : 'none';
+    el.classList.toggle('cur', !a); el.tabIndex = a ? -1 : 0;
+  });
+  $('#pos').textContent = `${cur + 1} / ${m}`;
+}
+shots.forEach((el, i) => el.onclick = () => go(i));
+$('#prev').onclick = () => go(cur - 1); $('#next').onclick = () => go(cur + 1);
+let sx = null; flow.addEventListener('pointerdown', e => sx = e.clientX);
+flow.addEventListener('pointerup', e => { if (sx !== null && Math.abs(e.clientX - sx) > 40) go(cur + (e.clientX < sx ? 1 : -1)); sx = null; });
+go(0);
+
+/* ---------- Copy email ---------- */
+$('#copy').onclick = async () => {
+  const out = $('#copied');
+  try { await navigator.clipboard.writeText('bnyashavanth@gmail.com'); out.textContent = 'Copied'; } catch (e) {
+    const t = Object.assign(document.createElement('textarea'), { value: 'bnyashavanth@gmail.com' }); t.style.cssText = 'position:fixed;opacity:0';
+    document.body.append(t); t.select(); let ok = false; try { ok = document.execCommand('copy'); } catch (_) {} t.remove(); $('#copy').focus({ preventScroll: true });
+    out.textContent = ok ? 'Copied' : 'Could not copy. Use the email button below.';
+  }
+  setTimeout(() => out.textContent = 'Click to copy', 2200);
+};
+
+/* ---------- Scroll effects ---------- */
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 });
+$$('.reveal').forEach(el => io.observe(el));
+const wins = $$('#builds .win'), secs = $$('[data-section]'), tabs = $$('#menu a'), line = $('#line');
+let tick = 0, prevY = scrollY;
+function onScroll() {
+  tick = 0; const vh = innerHeight;
+  if (!calm) wins.forEach(w => {
+    const p = w.parentNode.getBoundingClientRect().top + w.offsetTop + w.offsetHeight / 2;
+    const d = Math.max(-1, Math.min(1, (p - vh * .52) / (vh * .62))), a = Math.max(0, Math.abs(d) - .22) / .78;
+    w.style.transform = `translateZ(${-a * 190}px) rotateX(${(-Math.sign(d) * a * 16).toFixed(2)}deg)`;
+    w.style.opacity = 1 - a * .65; w.style.filter = a > .12 ? `blur(${(a * 5).toFixed(1)}px)` : 'none';
+  });
+  const lr = line.getBoundingClientRect(); line.style.setProperty('--f', Math.max(0, Math.min(1, (vh * .6 - lr.top) / lr.height)));
+  let on = 0; secs.forEach((s, i) => { if (s.getBoundingClientRect().top < vh * .4) on = i; });
+  if (innerHeight + scrollY >= root.scrollHeight - 4) on = secs.length - 1;
+  tabs.forEach((t, i) => { t.classList.toggle('on', i === on); i === on ? t.setAttribute('aria-current', 'true') : t.removeAttribute('aria-current'); });
+  if (visible && Math.abs(scrollY - prevY) > 12) burst(Math.min(16, Math.abs(scrollY - prevY) * .16));
+  prevY = scrollY;
+}
+addEventListener('scroll', () => { if (!tick) tick = requestAnimationFrame(onScroll); }, { passive: true });
+addEventListener('resize', onScroll); onScroll();
+})();
+</script>
+</body>
+</html>
