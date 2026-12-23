@@ -11,7 +11,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23e50914'/%3E%3Cpath d='M9 8l7 9 7-9M16 17v8' stroke='white' stroke-width='3.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,100..125,400..900;1,100..125,400..900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,100..125,400..900;1,100..125,400..900&family=JetBrains+Mono:wght@400;600&family=Noto+Sans+Kannada:wght@800&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#050506;--fg:#fff;--mute:#a3a3ab;--line:#ffffff1a;--card:#0f0f12;--card2:#17171b;--red:#e50914;--red-t:#ff2d3f;--glow:#e5091440;--ghost:#ffffff12;--h0:#1c1c20;--h1:#5c0d16;--h2:#98101d;--h3:#d01427;--h4:#ff3347;--mono:"JetBrains Mono",Consolas,monospace}
 [data-theme=light]{--bg:#f7f7f6;--fg:#0c0c0e;--mute:#55555e;--line:#0000001f;--card:#fff;--card2:#f0f0ef;--red-t:#cf0613;--glow:#e509142b;--ghost:#00000014;--h0:#e4e4e4;--h1:#f7b5ba;--h2:#ee7079;--h3:#e0313d;--h4:#b00410}
@@ -148,6 +148,18 @@ i[data-l="1"]{background:var(--h1)!important}i[data-l="2"]{background:var(--h2)!
 .foot{display:flex;justify-content:space-between;padding-block:28px 36px;border-top:1px solid var(--line);color:var(--mute);font-size:.88rem}
 .float{position:fixed;z-index:40;left:20px;bottom:20px;width:46px;height:46px;display:grid;place-items:center;border-radius:50%;background:var(--red);color:#fff;box-shadow:0 0 0 6px var(--glow)}
 
+#portrait{cursor:pointer}
+.over{position:fixed;z-index:60;inset:0 0 auto;height:3px;--s:0;pointer-events:none}.over i{position:absolute;inset:0;background:var(--red);transform-origin:left;transform:scaleX(var(--s))}
+.over b{position:absolute;left:calc(var(--s)*(100% - 16px));top:0;width:16px;height:16px;border-radius:50%;rotate:calc(var(--s)*3600deg);background:linear-gradient(90deg,transparent 41%,#fff 41% 46%,transparent 46% 54%,#fff 54% 59%,transparent 59%),radial-gradient(circle at 35% 30%,#ff5a66,#a3040f);box-shadow:0 2px 8px #0008}
+.palace{position:relative;height:clamp(210px,30vw,400px);margin-top:20px;text-align:center}.palace canvas{width:100%;height:100%;display:block}.palace p{color:var(--mute);font-size:.88rem;padding:10px 0 26px}.palace+.foot{margin-top:60px}
+h1 .ch{display:inline-block;transition:font-stretch .18s linear,transform .25s}h1 .wd{white-space:nowrap}
+.js .big .w{display:inline-block;overflow:hidden;vertical-align:bottom;padding:.06em .05em .14em 0;margin:-.06em -.05em -.14em 0}.js .big .w>span{display:inline-block;transform:translateY(115%) rotate(6deg);transition:transform .9s cubic-bezier(.2,.9,.2,1);transition-delay:calc(var(--i)*70ms)}.js .in .big .w>span{transform:none}
+.heat i{transition:transform .45s cubic-bezier(.2,1.6,.4,1),opacity .3s;transition-delay:calc(var(--c)*16ms)}.js .panel:not(.in) .heat i{transform:scale(0);opacity:0}
+.tilt{--mx:50%;--my:50%}.tilt:before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(260px circle at var(--mx) var(--my),color-mix(in srgb,var(--red) 26%,transparent),transparent 70%)}.tilt:hover:before{opacity:1}.tilt{position:relative}
+.js .stack article,.js .bento>*{opacity:0;translate:0 26px;scale:.96}.js .in.stack article,.js .in.bento>*{opacity:1;translate:0;scale:1;transition:opacity .6s,translate .7s cubic-bezier(.2,.8,.2,1),scale .7s,transform .2s,border-color .25s,box-shadow .3s;transition-delay:calc(var(--i,0)*80ms),calc(var(--i,0)*80ms),calc(var(--i,0)*80ms),0s,0s,0s}
+.photo img{animation:kb 14s ease-in-out infinite alternate}@keyframes kb{to{transform:scale(1.09) translateY(-1.5%)}}
+.code.typing:after{content:"";display:inline-block;width:8px;height:1em;background:var(--red-t);vertical-align:-2px;animation:bl .8s steps(1) infinite}@keyframes bl{50%{opacity:0}}
+.open i{animation:pg 1.8s infinite}@keyframes pg{0%{box-shadow:0 0 0 0 #28c84099}100%{box-shadow:0 0 0 12px #28c84000}}
 .js .reveal{opacity:0;transform:translateY(34px);transition:opacity .8s,transform .8s cubic-bezier(.2,.8,.2,1)}.js .reveal.in{opacity:1;transform:none}
 
 @media(min-width:701px) and (max-width:1240px){.hero-bottom>div:first-child{max-width:230px}}
@@ -169,7 +181,7 @@ i[data-l="1"]{background:var(--h1)!important}i[data-l="2"]{background:var(--h2)!
  .fan{height:400px}.ev{width:230px;height:150px;margin:-75px 0 0 -115px;padding:16px}.ev b{font-size:1.2rem}.ev span{font-size:.76rem}
  .shot{width:84%}.float{display:none}
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}.js .reveal{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.js .big .w>span,.js .panel:not(.in) .heat i,.js .stack article,.js .bento>*{transform:none!important;opacity:1!important;translate:0!important;scale:1!important}.over b{display:none}html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}.js .reveal{opacity:1;transform:none}}
 </style>
 <script>
 document.documentElement.classList.add('js');
@@ -204,6 +216,7 @@ try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.docu
   <button class="cord" type="button" aria-label="Switch to light mode" title="Pull for light mode"><span class="string"></span><span class="bulb"></span></button>
 </header>
 
+<div class="over" aria-hidden="true"><i></i><b></b></div>
 <main>
 <section class="hero" id="home" data-section>
   <div class="ghost" aria-hidden="true">PORTFOLIO</div>
@@ -347,6 +360,7 @@ try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.docu
 </section>
 </main>
 
+<div class="palace"><canvas id="palace" role="img" aria-label="Mysuru Palace drawn in light bulbs that switch on one by one"></canvas><p>Built in Mysuru</p></div>
 <footer class="wrap foot"><span>© 2026 Yashavanth B N</span><a href="#home">Back to top ↑</a></footer>
 <a class="float" href="mailto:bnyashavanth@gmail.com" aria-label="Email Yashavanth"><svg><use href="#i-mail"/></svg></a>
 
@@ -410,7 +424,7 @@ $('#mq2').innerHTML = chips([...shifted, ...shifted]);
 const levels = window.ACTIVITY.levels;
 $('#heat').innerHTML = [...levels].map((l, i) => {
   const d = new Date(window.ACTIVITY.start + 'T00:00:00Z'); d.setUTCDate(d.getUTCDate() + i);
-  return `<i data-l="${l}" title="${d.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' })}"></i>`;
+  return `<i data-l="${l}" style="--c:${Math.floor(i / 7)}" title="${d.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' })}"></i>`;
 }).join('');
 $('#active-days').textContent = [...levels].filter(l => l > 0).length;
 fetch('https://api.github.com/users/bnyashavanth-prog').then(r => r.ok ? r.json() : null).then(u => { if (u && u.public_repos) $('#repos').textContent = u.public_repos; }).catch(() => {});
@@ -431,6 +445,37 @@ for (let r = 0; r < P.h; r++) for (let c = 0; c < P.w; c++) {
 }
 let W, H, dpr, img, px, cell, ox, oy, buckets = [], raf = 0, visible = true, started = false;
 const mouse = { x: -1e4, y: -1e4 };
+// Shapes the portrait turns into. Each draws itself in white on a w x h canvas; edit this list to change them.
+const KN = 'ಯಶವಂತ್';
+const SHAPES = [
+  (g, w, h) => { g.font = '800 ' + w * .3 + 'px "Noto Sans Kannada","Nirmala UI",sans-serif'; g.fillText(KN, w / 2, h / 2, w * .96); },
+  (g, w, h) => { g.font = '900 ' + w * .42 + 'px Archivo,"Arial Black",sans-serif'; g.fillText('</>', w / 2, h / 2, w * .9); },
+  (g, w, h) => { // cricket bat and ball
+    g.save(); g.translate(w * .43, h * .5); g.rotate(.62); const u = h * .011;
+    g.beginPath(); g.roundRect(-8 * u, -14 * u, 16 * u, 56 * u, 5 * u); g.fill(); g.beginPath(); g.moveTo(-8 * u, -13 * u); g.lineTo(-2.5 * u, -20 * u); g.lineTo(2.5 * u, -20 * u); g.lineTo(8 * u, -13 * u); g.fill();
+    g.fillRect(-2.6 * u, -42 * u, 5.2 * u, 24 * u); g.restore();
+    const r = h * .115, x = w * .69, y = h * .62; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill();
+    g.globalCompositeOperation = 'destination-out'; g.lineWidth = h * .014; for (const s of [-1, 1]) { g.beginPath(); g.arc(x + s * r * 1.25, y, r * 1.12, 0, 7); g.stroke(); }
+  }
+];
+let shape = 0; // 0 is the portrait
+function aim() {
+  if (shape) {
+    const w = Math.floor(Math.min(200, W / cell * .9)), h = 110, o = document.createElement('canvas'); o.width = w; o.height = h;
+    const g = o.getContext('2d', { willReadFrequently: true }); g.fillStyle = g.strokeStyle = '#fff'; g.textAlign = 'center'; g.textBaseline = 'middle';
+    SHAPES[shape - 1](g, w, h);
+    const d = g.getImageData(0, 0, w, h).data, cells = [];
+    for (let i = 0; i < w * h; i++) if (d[i * 4 + 3] > 120) cells.push(i);
+    if (cells.length > 200) {
+      const left = (W - w * cell) / 2, up = oy + P.h * cell * .5 - h * cell / 2;
+      pts.forEach((p, i) => { const q = cells[Math.floor(i * cells.length / pts.length)]; p.hx = left + (q % w) * cell; p.hy = up + Math.floor(q / w) * cell; });
+      return;
+    }
+    shape = 0;
+  }
+  for (const p of pts) { p.hx = ox + p.c * cell; p.hy = oy + p.r * cell; }
+}
+function morph(to) { shape = to % (SHAPES.length + 1); aim(); sortTones(); burst(26); cv.dataset.shape = shape; }
 const BUCKETS = 12;
 function sortTones() {
   const light = root.dataset.theme === 'light';
@@ -438,8 +483,8 @@ function sortTones() {
   for (const p of pts) {
     let t = light ? Math.pow(1 - p.l, 1.25) : Math.pow(p.l, 1.1) + .05;
     const fade = Math.min(1, (P.h - p.r) / (P.h * .3));
-    t = Math.max(0, Math.min(1, t)) * fade;
-    if (p.red && fade > .4) buckets[BUCKETS].push(p);
+    t = shape ? .9 : Math.max(0, Math.min(1, t)) * fade;
+    if (p.red && (shape || fade > .4)) buckets[BUCKETS].push(p);
     else buckets[Math.min(BUCKETS - 1, Math.floor(t * BUCKETS))].push(p);
   }
 }
@@ -453,7 +498,8 @@ function size() {
   cell = Math.min((H - top - bottom) / P.h, W * (small ? .94 : W < 1240 ? .34 : .5) / P.w);
   ox = (W - cell * P.w) / 2; oy = H - bottom - cell * P.h;
   if (!started) { started = true; if (!calm) scatter(); }
-  if (calm) for (const p of pts) { p.x = ox + p.c * cell; p.y = oy + p.r * cell; }
+  aim();
+  if (calm) for (const p of pts) { p.x = p.hx; p.y = p.hy; }
   wake();
 }
 let lastFrame = 0, first = true;
@@ -462,7 +508,7 @@ function frame(now) {
   const steps = Math.max(1, Math.min(60, Math.round((now - lastFrame) / 16.7))); lastFrame = now;
   const R = 74, R2 = R * R;
   if (!calm) for (let n = first ? 1 : steps; n--;) { moving = 0; for (const p of pts) {
-    const dx = ox + p.c * cell - p.x, dy = oy + p.r * cell - p.y;
+    const dx = p.hx - p.x, dy = p.hy - p.y;
     p.vx = (p.vx + dx * p.k) * .8; p.vy = (p.vy + dy * p.k) * .8;
     const mx = p.x - mouse.x, my = p.y - mouse.y, d2 = mx * mx + my * my;
     if (d2 < R2) { const d = Math.sqrt(d2) || 1, f = (1 - d / R) * 5; p.vx += mx / d * f; p.vy += my / d * f; }
@@ -493,6 +539,13 @@ hero.addEventListener('pointerleave', () => { mouse.x = mouse.y = -1e4; wake(); 
 new IntersectionObserver(e => { visible = e[0].isIntersecting; if (visible) wake(); }).observe(hero);
 sortTones(); size(); addEventListener('resize', size);
 if (document.fonts) document.fonts.ready.then(size);
+
+// Portrait stays for 9 seconds, each other shape for 3.5. A click moves on straight away.
+if (!calm) {
+  let timer; const next = () => { timer = setTimeout(() => { if (visible && !document.hidden) morph(shape + 1); next(); }, shape ? 3500 : 9000); };
+  if (document.fonts) document.fonts.load('800 60px "Noto Sans Kannada"', KN).catch(() => {});
+  next(); cv.addEventListener('click', () => { clearTimeout(timer); morph(shape + 1); next(); });
+}
 
 /* ---------- Pull-cord theme switch ---------- */
 const cord = $('.cord'); let y0 = null, pull = 0, dragged = false;
@@ -566,6 +619,102 @@ $('#copy').onclick = async () => {
   setTimeout(() => out.textContent = 'Click to copy', 2200);
 };
 
+/* ---------- Text, card and button motion ---------- */
+const mouseUser = matchMedia('(hover: hover) and (min-width: 1021px)').matches;
+$$('.big').forEach(el => {
+  el.setAttribute('aria-label', el.textContent.replace(/\s+/g, ' ').trim()); el.setAttribute('role', 'heading'); el.setAttribute('aria-level', '2'); let i = 0;
+  const walk = node => [...node.childNodes].forEach(c => {
+    if (c.nodeType !== 3) return walk(c);
+    const f = document.createDocumentFragment();
+    c.textContent.split(/(\s+)/).forEach(t => { if (!t) return; if (!t.trim()) return f.append(' '); const w = document.createElement('span'), s = document.createElement('span'); w.className = 'w'; w.setAttribute('aria-hidden', 'true'); s.textContent = t; s.style.setProperty('--i', i++); w.append(s); f.append(w); });
+    c.replaceWith(f);
+  });
+  walk(el);
+});
+$$('.stack article, .bento > *').forEach(el => el.style.setProperty('--i', [...el.parentNode.children].indexOf(el)));
+
+// Count the statistics up when they come into view
+const count = el => { const to = +el.textContent, t0 = performance.now(); if (!to || calm) return; (function f(t) { const p = Math.min(1, Math.max(0, (t - t0) / 1300)); el.textContent = Math.round(to * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(f); })(t0); };
+const statIO = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { statIO.unobserve(e.target); $$('dd', e.target).forEach(count); } }), { threshold: .4 }); statIO.observe($('.stats'));
+
+if (!calm && mouseUser) {
+  // Cards lean towards the mouse, with a red spotlight
+  $$('.tile, .stack article, .stats div, .more .win').forEach(el => {
+    el.classList.add('tilt');
+    el.addEventListener('pointermove', e => { const r = el.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height; el.style.setProperty('--mx', x * 100 + '%'); el.style.setProperty('--my', y * 100 + '%'); el.style.transform = `perspective(700px) rotateX(${((.5 - y) * 9).toFixed(1)}deg) rotateY(${((x - .5) * 9).toFixed(1)}deg)`; });
+    el.addEventListener('pointerleave', () => el.style.transform = '');
+  });
+  // Buttons pull towards the mouse
+  $$('.actions .btn, .pill, .send, .float').forEach(el => {
+    el.addEventListener('pointermove', e => { const r = el.getBoundingClientRect(); el.style.translate = `${((e.clientX - r.left - r.width / 2) * .18).toFixed(1)}px ${((e.clientY - r.top - r.height / 2) * .3).toFixed(1)}px`; });
+    el.addEventListener('pointerleave', () => el.style.translate = '');
+  });
+  // Headline letters stretch near the mouse
+  const h1 = $('h1'); h1.setAttribute('aria-label', h1.textContent);
+  const wrap = node => [...node.childNodes].forEach(c => { if (c.nodeType !== 3) return wrap(c); const f = document.createDocumentFragment(); c.textContent.split(/(\s+)/).forEach(t => { if (!t.trim()) return f.append(t); const w = document.createElement('span'); w.className = 'wd'; w.setAttribute('aria-hidden', 'true'); [...t].forEach(l => { const s = document.createElement('span'); s.className = 'ch'; s.textContent = l; w.append(s); }); f.append(w); }); c.replaceWith(f); });
+  wrap(h1); const chs = $$('.ch', h1);
+  hero.addEventListener('pointermove', e => { const near = chs.map(s => { const r = s.getBoundingClientRect(); return Math.max(0, 1 - Math.hypot(e.clientX - r.left - r.width / 2, e.clientY - r.top - r.height / 2) / 190); }); chs.forEach((s, i) => { s.style.fontStretch = 115 - near[i] * 45 + '%'; s.style.transform = near[i] ? `translateY(${(-near[i] * 9).toFixed(1)}px)` : ''; }); });
+  hero.addEventListener('pointerleave', () => chs.forEach(s => { s.style.fontStretch = ''; s.style.transform = ''; }));
+}
+
+// Project code types itself the first time its card comes into focus
+const typed = new WeakSet();
+function typeCode(w) {
+  if (typed.has(w)) return; typed.add(w);
+  const box = $('.code', w), it = document.createTreeWalker(box, NodeFilter.SHOW_TEXT), parts = []; while (it.nextNode()) parts.push([it.currentNode, it.currentNode.data]);
+  const total = parts.reduce((a, p) => a + p[1].length, 0), t0 = performance.now(); box.style.minHeight = box.offsetHeight + 'px'; box.classList.add('typing');
+  (function f(t) { let left = Math.floor(Math.max(0, t - t0) / 13); const done = left >= total; for (const [node, text] of parts) { node.data = text.slice(0, Math.max(0, left)); left -= text.length; } done ? (box.classList.remove('typing'), box.style.minHeight = '') : requestAnimationFrame(f); })(t0);
+}
+
+/* ---------- Mysuru Palace in light bulbs ---------- */
+(() => {
+  const c = $('#palace'), g = c.getContext('2d'), B = []; // points: x from the centre, y up from the ground
+  const add = (x, y) => { B.push([x, y]); if (x > .5) B.push([-x, y]); };
+  const line = (x1, y1, x2, y2, gap = 4.5) => { const n = Math.max(1, Math.round(Math.hypot(x2 - x1, y2 - y1) / gap)); for (let i = 0; i <= n; i++) add(x1 + (x2 - x1) * i / n, y1 + (y2 - y1) * i / n); };
+  const half = (x, y, r, hgt, gap = 4) => { const n = Math.round(Math.PI * r / gap); for (let i = 0; i <= n; i++) { const a = Math.PI * i / n, px = x + Math.cos(a) * r; if (px >= -.1) add(px, y + Math.sin(a) * hgt); } };
+  const dome = (x, y, r) => { for (let i = 0; i <= 26; i++) { const a = Math.PI * i / 26, s = Math.sin(a), px = x + Math.cos(a) * r * (1 + .16 * Math.sin(a * 2) * Math.sign(Math.cos(a))); if (px >= -.1) add(px, y + s * r * 1.15); } line(x, y + r * 1.15, x, y + r * 1.15 + r * .7, 4); if (r > 14) half(x, y, r * .5, r * 1.05, 5); };
+  const tower = (x, w, lo, hi, r) => { line(x + w / 2, lo, x + w / 2, hi); if (x - w / 2 > 0) line(x - w / 2, lo, x - w / 2, hi); line(Math.max(0, x - w / 2 - 3), hi, x + w / 2 + 3, hi); dome(x, hi + 3, r); };
+  for (const y of [0, 54, 60, 100, 106]) line(0, y, y ? 330 : 420, y);
+  for (let x = 42; x < 300; x += 34) { line(x - 12, 2, x - 12, 30); line(x + 12, 2, x + 12, 30); half(x, 30, 12, 17); }
+  for (let x = 32; x < 310; x += 23) { line(x - 8, 62, x - 8, 80, 5); half(x, 80, 8, 11, 4); }
+  line(20, 0, 20, 60); half(0, 60, 20, 26);                                  // main gate
+  tower(0, 58, 106, 196, 27); half(0, 150, 14, 20); line(14, 112, 14, 150); line(0, 168, 29, 168);
+  tower(66, 26, 106, 150, 13); tower(138, 34, 106, 160, 17); tower(214, 24, 106, 142, 12); tower(318, 40, 0, 158, 21);
+  for (const y of [54, 104, 132]) line(298, y, 338, y); half(318, 62, 11, 24); half(318, 110, 11, 17);
+  for (const x of [100, 176, 256, 284]) { line(x - 6, 106, x - 6, 116); line(x + 6, 106, x + 6, 116); dome(x, 117, 7); }
+  line(340, 40, 420, 40); for (let x = 356; x < 420; x += 22) { line(x - 8, 2, x - 8, 20, 5); half(x, 20, 8, 11); }
+  const bulbs = B.map(([x, y]) => ({ x, y, at: Math.abs(x) * 4.2 + y * 3 + Math.random() * 500, f: Math.random() * 6.3 }));
+  const glow = document.createElement('canvas'); glow.width = glow.height = 32; const q = glow.getContext('2d'), gr = q.createRadialGradient(16, 16, 0, 16, 16, 16); gr.addColorStop(0, 'rgba(255,196,84,.75)'); gr.addColorStop(.35, 'rgba(255,160,40,.22)'); gr.addColorStop(1, 'rgba(255,140,20,0)'); q.fillStyle = gr; q.fillRect(0, 0, 32, 32);
+  let w, h, k, D = 1, on = false, raf = 0, t0 = 0, px = -1e4, py = -1e4, next = 0;
+  bulbs.sort((a, b) => a.at - b.at);
+  // Two saved pictures: every bulb switched off, and the bulbs lit so far. Each frame only adds to them.
+  const off = document.createElement('canvas'), lit = document.createElement('canvas'), og = off.getContext('2d'), lg = lit.getContext('2d');
+  const pos = b => [w / 2 + b.x * k, h - 8 - b.y * k];
+  function bulb(ctx, b, a, size) {
+    const light = root.dataset.theme === 'light', [x, y] = pos(b), s = Math.max(1.1, 2 * k), z = size * Math.max(.7, k);
+    if (!light) { ctx.globalAlpha = a * .8; ctx.drawImage(glow, x - z, y - z, z * 2, z * 2); }
+    ctx.globalAlpha = a; ctx.fillStyle = light ? '#c2410c' : '#ffe2a0'; ctx.fillRect(x - s / 2, y - s / 2, s, s);
+  }
+  function fit() {
+    D = Math.min(1.5, devicePixelRatio || 1); w = c.clientWidth; h = c.clientHeight; k = Math.min(w / 860, h / 262); next = 0;
+    for (const [e, ctx] of [[c, g], [off, og], [lit, lg]]) { e.width = w * D; e.height = h * D; ctx.setTransform(D, 0, 0, D, 0, 0); }
+    og.globalAlpha = .16; og.fillStyle = '#888'; const s = Math.max(1.1, 2 * k); for (const b of bulbs) { const [x, y] = pos(b); og.fillRect(x - s / 2, y - s / 2, s, s); }
+    if (!raf) draw(calm ? 1e6 : t0 ? performance.now() - t0 : 0);
+  }
+  function draw(age) {
+    while (next < bulbs.length && bulbs[next].at < age) bulb(lg, bulbs[next++], .78, 9);
+    g.globalAlpha = 1; g.clearRect(0, 0, w, h); g.drawImage(off, 0, 0, w, h); g.drawImage(lit, 0, 0, w, h);
+    for (let i = 0; i < next; i += 9) { const v = Math.sin(age * .004 + bulbs[i].f); if (v > .3) bulb(g, bulbs[i], v, 11); }
+    if (px > -1e3) for (const b of bulbs) { const [x, y] = pos(b), d = Math.hypot(x - px, y - py); if (d < 80) bulb(g, b, 1 - d / 80, 18); }
+    g.globalAlpha = 1;
+  }
+  const loop = t => { draw(t - t0); c.dataset.lit = t - t0 > 2600 ? 'all' : 'some'; raf = on ? requestAnimationFrame(loop) : 0; };
+  fit(); addEventListener('resize', fit);
+  c.addEventListener('pointermove', e => { const r = c.getBoundingClientRect(); px = e.clientX - r.left; py = e.clientY - r.top; }); c.addEventListener('pointerleave', () => px = py = -1e4);
+  if (!calm) new IntersectionObserver(e => { on = e[0].isIntersecting; if (on && !raf) { t0 = performance.now(); fit(); raf = requestAnimationFrame(loop); } }, { threshold: .25 }).observe(c);
+  new MutationObserver(fit).observe(root, { attributeFilter: ['data-theme'] });
+})();
+
 /* ---------- Scroll effects ---------- */
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 });
 $$('.reveal').forEach(el => io.observe(el));
@@ -573,10 +722,12 @@ const wins = $$('#builds .win'), secs = $$('[data-section]'), tabs = $$('#menu a
 let tick = 0, prevY = scrollY;
 function onScroll() {
   tick = 0; const vh = innerHeight;
+  $('.over').style.setProperty('--s', Math.min(1, scrollY / Math.max(1, root.scrollHeight - vh)).toFixed(4));
   if (!calm) wins.forEach(w => {
     const p = w.parentNode.getBoundingClientRect().top + w.offsetTop + w.offsetHeight / 2;
     const d = Math.max(-1, Math.min(1, (p - vh * .52) / (vh * .62))), a = Math.max(0, Math.abs(d) - .22) / .78;
     w.style.transform = `perspective(1200px) translateZ(${-a * 190}px) rotateX(${(-Math.sign(d) * a * 16).toFixed(2)}deg)`;
+    if (a < .12) typeCode(w);
     w.style.opacity = 1 - a * .65; w.style.filter = a > .12 ? `blur(${(a * 5).toFixed(1)}px)` : 'none';
   });
   const lr = line.getBoundingClientRect(); line.style.setProperty('--f', Math.max(0, Math.min(1, (vh * .6 - lr.top) / lr.height)));
