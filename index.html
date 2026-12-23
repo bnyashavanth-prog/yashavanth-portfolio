@@ -38,6 +38,8 @@ h3{font-weight:800;font-stretch:108%;line-height:1.25}
 .logo{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:var(--red);color:#fff;font-weight:900;box-shadow:0 4px 18px var(--glow)}
 .nav nav{display:flex;gap:2px;margin-left:auto}
 .nav nav a{font-size:.85rem;font-weight:600;color:var(--mute);padding:7px 11px;border-radius:9px;transition:.2s}
+.nav nav a{display:flex;align-items:center;gap:6px}.nav nav svg{width:15px;height:15px}
+@media(min-width:1021px) and (max-width:1200px){.nav nav svg{display:none}}
 .nav nav a:hover{color:var(--fg)}.nav nav a.on{color:var(--fg);background:color-mix(in srgb,var(--red) 28%,transparent)}
 .burger{display:none}
 .cord{position:absolute;right:20px;top:6px;width:44px;height:96px;touch-action:none;--p:0px}
@@ -97,7 +99,7 @@ i[data-l="1"]{background:var(--h1)!important}i[data-l="2"]{background:var(--h2)!
 .stack li,.tags li{font-size:.85rem;font-weight:600;padding:5px 11px;border-radius:8px;background:var(--card2);border:1px solid var(--line)}
 
 /* projects */
-.builds{perspective:1200px;margin-top:56px;display:grid;gap:44px}
+.builds{position:relative;margin-top:56px;display:grid;gap:44px}
 .win{border:1px solid color-mix(in srgb,var(--red) 40%,var(--line));border-radius:18px;background:var(--card);overflow:hidden}
 .builds .win{width:min(920px,100%);margin-inline:auto;will-change:transform;box-shadow:0 20px 70px var(--glow)}
 .bar{display:flex;align-items:center;gap:7px;padding:12px 16px;background:var(--card2);border-bottom:1px solid var(--line);font:400 .76rem var(--mono)}
@@ -122,7 +124,7 @@ i[data-l="1"]{background:var(--h1)!important}i[data-l="2"]{background:var(--h2)!
 /* events */
 .events{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;min-height:100vh}
 .count{display:flex;align-items:center;gap:18px;margin-top:28px;font-weight:700;line-height:1.35}.count b{font-size:3.6rem;font-weight:900;line-height:1}
-.fan{position:relative;height:560px}
+.fan{position:relative;height:560px;perspective:1100px}.hint{color:var(--mute);font-size:.88rem;margin-top:20px}@media(hover:none),(max-width:1020px){.hint{display:none}}
 .ev{position:absolute;left:50%;top:50%;width:330px;height:212px;margin:-106px 0 0 -165px;padding:22px;border-radius:14px;border:1px solid var(--red);background:var(--cbg,#121216);color:var(--ck,#fff);display:flex;flex-direction:column;box-shadow:0 10px 36px #0008;overflow:hidden;backface-visibility:hidden}
 .ev:after{content:"";position:absolute;right:-50px;bottom:-50px;width:170px;height:170px;border-radius:50%;border:26px solid currentColor;opacity:.12}
 .ev b{font-size:1.7rem;font-weight:900;font-stretch:115%;line-height:1.05;margin-top:auto}.ev span{font-size:.88rem;margin-top:6px}.ev i{font:600 .8rem var(--mono)}
@@ -133,13 +135,15 @@ i[data-l="1"]{background:var(--h1)!important}i[data-l="2"]{background:var(--h2)!
 .shot img{width:100%;height:100%;object-fit:cover;object-position:left top;display:block}
 .shot span{position:absolute;inset:auto 0 0;padding:60px 22px 18px;color:#fff;font-weight:800;font-size:1.15rem;background:linear-gradient(transparent,#000d)}
 .shot.cur{border-color:var(--red);box-shadow:0 20px 80px var(--glow)}
-.flow-ctl{display:flex;justify-content:center;align-items:center;gap:18px;margin-top:26px;font-variant-numeric:tabular-nums}.flow-ctl button{width:44px;height:44px;border:1px solid var(--line);border-radius:50%;font-size:1.4rem;line-height:1;background:var(--card)}.flow-ctl button:hover{border-color:var(--red)}
+.flow-ctl{display:flex;justify-content:center;align-items:center;gap:18px;margin-top:26px;font-variant-numeric:tabular-nums}.flow-ctl button{width:44px;height:44px;border:1px solid var(--line);border-radius:50%;font-size:1.4rem;line-height:1;background:var(--card)}.prog{width:110px;height:2px;background:linear-gradient(var(--red),var(--red)) no-repeat 0/calc(var(--g,.2)*100%) 100%,var(--line);transition:background-size .5s}.flow-ctl button:hover{border-color:var(--red)}
 
 /* contact */
 .contact{display:grid;grid-template-columns:1.1fr 1fr;gap:64px;align-items:center}.contact .outline{display:block}
 .open{display:inline-flex;align-items:center;gap:9px;margin-top:26px;font-weight:700}.open i{width:9px;height:9px;border-radius:50%;background:#28c840;box-shadow:0 0 12px #28c840}
 .cards{display:grid;gap:12px}.card{display:flex;align-items:center;gap:16px;width:100%;text-align:left;padding:18px 20px;border:1px solid var(--line);border-radius:14px;background:var(--card);transition:.2s}.card:hover{border-color:var(--red);transform:translateX(4px)}
 .card span{flex:1;min-width:0}.card b,.card small{display:block;overflow-wrap:anywhere}.card small{color:var(--mute);font-size:.82rem}.mail{padding-block:24px}.mail b{font-size:1.12rem}
+.profiles{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:12px}.facts div{padding:14px 18px;border:1px solid var(--line);border-radius:14px;background:var(--card)}.facts dt{color:var(--mute);font-size:.82rem}.facts dd{font-weight:700}
 .send{display:flex;justify-content:space-between;align-items:center;padding:20px 22px;border-radius:14px;background:var(--red);color:#fff;font-weight:800;transition:.2s}.send:hover{background:#c40711}
 .foot{display:flex;justify-content:space-between;padding-block:28px 36px;border-top:1px solid var(--line);color:var(--mute);font-size:.88rem}
 .float{position:fixed;z-index:40;left:20px;bottom:20px;width:46px;height:46px;display:grid;place-items:center;border-radius:50%;background:var(--red);color:#fff;box-shadow:0 0 0 6px var(--glow)}
@@ -159,6 +163,7 @@ i[data-l="1"]{background:var(--h1)!important}i[data-l="2"]{background:var(--h2)!
  .nav{padding-right:66px}.cord{right:10px}
  .hero-bottom{flex-direction:column;align-items:stretch;gap:18px;padding-left:0;bottom:26px;width:calc(100% - 36px)}.hero-bottom>div:first-child{max-width:none}.actions .btn{flex:1;justify-content:center}
  .stats,.stack,.more,.body{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.panel{padding:18px}.body{padding:22px}
+ .profiles,.facts{grid-template-columns:1fr}
  .bento{grid-template-columns:1fr}.photo{min-height:0;aspect-ratio:4/5;order:-1}.tile{min-height:140px}
  .line:before,.line:after{left:8px}.line li,.line li:nth-child(even){width:100%;margin:0;padding:0 0 44px 38px;text-align:left}.line li:before,.line li:nth-child(even):before{left:0;right:auto}
  .fan{height:400px}.ev{width:230px;height:150px;margin:-75px 0 0 -115px;padding:16px}.ev b{font-size:1.2rem}.ev span{font-size:.76rem}
@@ -194,7 +199,7 @@ try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.docu
   <a class="brand" href="#home"><span class="logo" aria-hidden="true">Y</span>Yashavanth B N</a>
   <button class="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu"><i></i><i></i></button>
   <nav id="menu" aria-label="Main">
-    <a href="#home">Home</a><a href="#about">About</a><a href="#coding">Coding</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#journey">Journey</a><a href="#events">Events</a><a href="#gallery">Gallery</a><a href="#contact">Contact</a>
+    <a href="#home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9H4zM10 20v-6h4v6"/></svg>Home</a><a href="#about"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c1-5 4-6 8-6s7 1 8 6"/></svg>About</a><a href="#coding"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 7-5 5 5 5M16 7l5 5-5 5"/></svg>Coding</a><a href="#skills"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10H7zM10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 10h4M17 14h4"/></svg>Skills</a><a href="#projects"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h7l2 3h9v10H3z"/></svg>Projects</a><a href="#journey"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 21V4h12l-3 4 3 4H6"/></svg>Journey</a><a href="#events"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.700 5.600 6.100.8-4.500 4.200 1.100 6.100L12 16.800l-5.400 2.900 1.100-6.100L3.200 9.400l6.100-.8z"/></svg>Events</a><a href="#gallery"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3zM3 16l5-5 4 4 3-3 6 5"/></svg>Gallery</a><a href="#contact"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3zM3 7l9 7 9-7"/></svg>Contact</a>
   </nav>
   <button class="cord" type="button" aria-label="Switch to light mode" title="Pull for light mode"><span class="string"></span><span class="bulb"></span></button>
 </header>
@@ -260,6 +265,10 @@ try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.docu
     <div class="heat-scroll" tabindex="0" role="img" aria-label="GitHub contribution calendar, December 2025 to December 2026"><div class="heat" id="heat"></div></div>
     <p class="note">Contribution data as of 23 December 2026</p>
   </div>
+  <div class="profiles reveal">
+    <a class="card" href="https://github.com/bnyashavanth-prog" target="_blank" rel="noopener"><svg><use href="#i-gh"/></svg><span><small>GitHub</small><b>bnyashavanth-prog</b></span><svg><use href="#i-arrow"/></svg></a>
+    <a class="card" href="https://www.linkedin.com/in/yashavanth-bn-b42926342" target="_blank" rel="noopener"><svg><use href="#i-in"/></svg><span><small>LinkedIn</small><b>Yashavanth B N</b></span><svg><use href="#i-arrow"/></svg></a>
+  </div>
 </section>
 
 <section class="wrap" id="skills" data-section>
@@ -308,6 +317,7 @@ try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.docu
     <h2 class="big">Events <span class="outline">that Shaped</span> My Journey.</h2>
     <p class="lead">Hackathons and technical events where I learned teamwork, quick problem-solving and pitching an idea.</p>
     <p class="count"><b>4</b><span>Hackathons and<br>technical events</span></p>
+    <p class="hint">Hover over the deck to open it</p>
   </div>
   <div class="fan" id="fan" aria-hidden="true"></div>
 </section>
@@ -318,7 +328,7 @@ try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.docu
     <p class="lead">Screens from the platforms that are live today.</p>
   </div>
   <div class="flow" id="flow" role="group" aria-roledescription="carousel" aria-label="Product screenshots"></div>
-  <div class="flow-ctl"><button type="button" id="prev" aria-label="Previous screenshot">‹</button><span id="pos" aria-live="polite">1 / 5</span><button type="button" id="next" aria-label="Next screenshot">›</button></div>
+  <div class="flow-ctl"><button type="button" id="prev" aria-label="Previous screenshot">‹</button><span id="pos" aria-live="polite">1 / 5</span><i class="prog" aria-hidden="true"></i><button type="button" id="next" aria-label="Next screenshot">›</button></div>
 </section>
 
 <section class="wrap contact" id="contact" data-section>
@@ -331,6 +341,7 @@ try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.docu
     <button class="card mail" id="copy" type="button"><span><small>Email</small><b>bnyashavanth@gmail.com</b><small id="copied" aria-live="polite">Click to copy</small></span><svg><use href="#i-copy"/></svg></button>
     <a class="card" href="https://github.com/bnyashavanth-prog" target="_blank" rel="noopener"><svg><use href="#i-gh"/></svg><span><small>GitHub</small><b>bnyashavanth-prog</b></span><svg><use href="#i-arrow"/></svg></a>
     <a class="card" href="https://www.linkedin.com/in/yashavanth-bn-b42926342" target="_blank" rel="noopener"><svg><use href="#i-in"/></svg><span><small>LinkedIn</small><b>Yashavanth B N</b></span><svg><use href="#i-arrow"/></svg></a>
+    <dl class="facts"><div><dt>Location</dt><dd>Mysuru, India</dd></div><div><dt>Speaks</dt><dd>English, Kannada, Hindi</dd></div></dl>
     <a class="send" href="mailto:bnyashavanth@gmail.com?subject=Hello%20Yashavanth">Send me an email <svg><use href="#i-arrow"/></svg></a>
   </div>
 </section>
@@ -502,17 +513,26 @@ label();
 /* ---------- Events fan ---------- */
 const fan = $('#fan'), COPIES = 5;
 fan.innerHTML = Array.from({ length: COPIES }, () => EVENTS).flat().map(e => `<div class="ev" style="--cbg:${e.bg};--ck:${e.k}"><i>${e.year}</i><b>${e.name}</b><span>${e.text}</span></div>`).join('');
-const evs = $$('.ev', fan), n = evs.length; let spin = 0, fanOn = false, fanRaf = 0, last = 0;
+const evs = $$('.ev', fan), n = evs.length; let spin = 0, open = calm ? 1 : 0, hover = false, fanOn = false, fanRaf = 0, last = 0;
+const mix = (a, b) => a + (b - a) * open;
 function drawFan() {
   const rx = fan.clientWidth < 420 ? 70 : 130, ry = fan.clientHeight * .33;
   evs.forEach((el, i) => {
-    const a = ((i + spin) % n) / n * Math.PI * 2, near = (Math.cos(a) + 1) / 2;
-    el.style.transform = `translate(${(Math.cos(a) * rx).toFixed(1)}px,${(Math.sin(a) * ry).toFixed(1)}px) rotate(${(Math.sin(a) * 16).toFixed(1)}deg) scale(${(.42 + near * .58).toFixed(3)})`;
-    el.style.zIndex = Math.round(near * 100); el.style.opacity = (.25 + near * .75).toFixed(2);
+    const k = (i + spin) % n, a = k / n * Math.PI * 2, near = (Math.cos(a) + 1) / 2, s = Math.sin(a);
+    // left value: closed deck, right value: open fan
+    el.style.transform = `translate(${mix(0, Math.cos(a) * rx).toFixed(1)}px,${mix(k * 5 - 40, s * ry).toFixed(1)}px) rotateX(${mix(50, 0).toFixed(1)}deg) rotate(${mix(-14, s * 16).toFixed(1)}deg) scale(${mix(1, .42 + near * .58).toFixed(3)})`;
+    el.style.zIndex = open < .4 ? 100 - Math.round(k) : Math.round(near * 100); el.style.opacity = mix(1, .25 + near * .75).toFixed(2);
   });
 }
-function turn(t) { const dt = Math.min(50, t - last); last = t; spin = (spin + dt * .00075) % n; drawFan(); fanRaf = fanOn ? requestAnimationFrame(turn) : 0; }
+function turn(t) {
+  const dt = Math.min(50, t - last); last = t;
+  const auto = matchMedia('(hover: none), (max-width: 1020px)').matches; // no mouse: open by itself
+  open += ((hover || auto ? 1 : 0) - open) * Math.min(1, dt * .006);
+  spin = (spin + dt * .00075 * open) % n; drawFan();
+  fanRaf = fanOn ? requestAnimationFrame(turn) : 0;
+}
 drawFan(); addEventListener('resize', drawFan);
+fan.addEventListener('pointerenter', () => hover = true); fan.addEventListener('pointerleave', () => hover = false);
 if (!calm) new IntersectionObserver(e => { fanOn = e[0].isIntersecting; if (fanOn && !fanRaf) { last = performance.now(); fanRaf = requestAnimationFrame(turn); } }).observe(fan);
 
 /* ---------- Gallery ---------- */
@@ -527,7 +547,7 @@ function go(i) {
     el.style.zIndex = 10 - a; el.style.opacity = [1, .5, .2][a] ?? 0; el.style.filter = a ? 'brightness(.6)' : 'none';
     el.classList.toggle('cur', !a); el.tabIndex = a ? -1 : 0;
   });
-  $('#pos').textContent = `${cur + 1} / ${m}`;
+  $('#pos').textContent = `${cur + 1} / ${m}`; $('.prog').style.setProperty('--g', (cur + 1) / m);
 }
 shots.forEach((el, i) => el.onclick = () => go(i));
 $('#prev').onclick = () => go(cur - 1); $('#next').onclick = () => go(cur + 1);
@@ -556,7 +576,7 @@ function onScroll() {
   if (!calm) wins.forEach(w => {
     const p = w.parentNode.getBoundingClientRect().top + w.offsetTop + w.offsetHeight / 2;
     const d = Math.max(-1, Math.min(1, (p - vh * .52) / (vh * .62))), a = Math.max(0, Math.abs(d) - .22) / .78;
-    w.style.transform = `translateZ(${-a * 190}px) rotateX(${(-Math.sign(d) * a * 16).toFixed(2)}deg)`;
+    w.style.transform = `perspective(1200px) translateZ(${-a * 190}px) rotateX(${(-Math.sign(d) * a * 16).toFixed(2)}deg)`;
     w.style.opacity = 1 - a * .65; w.style.filter = a > .12 ? `blur(${(a * 5).toFixed(1)}px)` : 'none';
   });
   const lr = line.getBoundingClientRect(); line.style.setProperty('--f', Math.max(0, Math.min(1, (vh * .6 - lr.top) / lr.height)));
