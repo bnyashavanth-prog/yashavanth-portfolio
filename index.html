@@ -185,6 +185,16 @@ h1 .ch{display:inline-block;transition:font-stretch .18s linear,transform .25s}h
 }
 @media(prefers-reduced-motion:reduce){.js .big .w>span,.js .panel:not(.in) .heat i,.js .stack article,.js .bento>*{transform:none!important;opacity:1!important;translate:0!important;scale:1!important}.over b{display:none}html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}.js .reveal{opacity:1;transform:none}}
 .cgpa{color:var(--red-t);font-weight:600;white-space:nowrap}
+.label{color:var(--red-t);margin-bottom:14px}.studio-link{color:inherit;text-decoration:underline;text-decoration-color:var(--red);text-underline-offset:4px}.studio-link:hover{color:var(--red-t)}
+.pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:40px}.pillars .tile p{color:var(--mute);margin-top:6px}
+.tag{align-self:flex-start;margin-bottom:auto;font:600 .82rem var(--mono);color:var(--red-t);background:color-mix(in srgb,var(--red) 12%,transparent);padding:6px 11px;border-radius:8px}
+.hire{display:flex;justify-content:space-between;align-items:center;gap:36px;padding:36px;border-radius:20px;background:linear-gradient(140deg,#8f050e,#d80812);color:#fff}
+.hire h2{font-size:clamp(1.7rem,3.4vw,2.6rem);font-weight:900;font-stretch:115%;line-height:1.1}.hire b{display:block;margin-top:6px}.hire p{max-width:62ch;margin-top:8px}.hire .btn{background:#fff;color:#a80610;border-color:transparent}
+.foot{align-items:flex-start;gap:28px}.foot nav{display:flex;flex-direction:column;gap:6px}.foot nav b{color:var(--fg)}.foot a:hover{color:var(--red-t)}
+@media(max-width:1020px){.hire{flex-direction:column;align-items:flex-start}}
+@media(max-width:700px){.pillars{grid-template-columns:1fr}.hire{padding:26px 22px}.foot{flex-wrap:wrap}}
+.studio .hire{margin-top:14px}.studio .cta{margin-top:26px}
+@media(min-width:1021px){.nav nav a{padding:7px 8px;gap:5px}}
 </style>
 <script>
 document.documentElement.classList.add('js');
@@ -214,7 +224,7 @@ try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.docu
   <a class="brand" href="#home"><span class="logo" aria-hidden="true">Y</span>Yashavanth B N</a>
   <button class="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu"><i></i><i></i></button>
   <nav id="menu" aria-label="Main">
-    <a href="#home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9H4zM10 20v-6h4v6"/></svg>Home</a><a href="#about"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c1-5 4-6 8-6s7 1 8 6"/></svg>About</a><a href="#coding"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 7-5 5 5 5M16 7l5 5-5 5"/></svg>Coding</a><a href="#skills"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10H7zM10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 10h4M17 14h4"/></svg>Skills</a><a href="#projects"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h7l2 3h9v10H3z"/></svg>Projects</a><a href="#journey"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 21V4h12l-3 4 3 4H6"/></svg>Journey</a><a href="#events"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.700 5.600 6.100.8-4.500 4.200 1.100 6.100L12 16.800l-5.400 2.900 1.100-6.100L3.200 9.400l6.100-.8z"/></svg>Events</a><a href="#gallery"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3zM3 16l5-5 4 4 3-3 6 5"/></svg>Gallery</a><a href="#contact"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3zM3 7l9 7 9-7"/></svg>Contact</a>
+    <a href="#home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9H4zM10 20v-6h4v6"/></svg>Home</a><a href="#about"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c1-5 4-6 8-6s7 1 8 6"/></svg>About</a><a href="#vovalyx"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V5l9-2v18M13 9l7 2v10M2 21h20M8 8v1M8 12v1M8 16v1"/></svg>Vovalyx</a><a href="#coding"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 7-5 5 5 5M16 7l5 5-5 5"/></svg>Coding</a><a href="#skills"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10H7zM10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 10h4M17 14h4"/></svg>Skills</a><a href="#projects"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h7l2 3h9v10H3z"/></svg>Projects</a><a href="#journey"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 21V4h12l-3 4 3 4H6"/></svg>Journey</a><a href="#events"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.700 5.600 6.100.8-4.500 4.200 1.100 6.100L12 16.800l-5.400 2.900 1.100-6.100L3.200 9.400l6.100-.8z"/></svg>Events</a><a href="#gallery"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3zM3 16l5-5 4 4 3-3 6 5"/></svg>Gallery</a><a href="#contact"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3zM3 7l9 7 9-7"/></svg>Contact</a>
   </nav>
   <button class="cord" type="button" aria-label="Switch to light mode" title="Pull for light mode"><span class="string"></span><span class="bulb"></span></button>
 </header>
@@ -256,10 +266,28 @@ try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.docu
     <article class="tile wide"><svg><use href="#i-code"/></svg><div><h3>Full Stack Development</h3><p>React, Next.js, TypeScript, Node.js, NestJS, PostgreSQL</p></div></article>
     <figure class="photo"><img src="assets/yashavanth.webp" width="720" height="900" alt="Yashavanth B N in a light blue blazer, arms crossed, in a lit corridor"></figure>
     <article class="tile"><svg><use href="#i-cap"/></svg><h3>B.E. CSE, MIT Mysore</h3><p>Third year, 8.1 CGPA</p></article>
-    <article class="tile"><svg><use href="#i-shield"/></svg><h3>CISO at YVB&amp;Co</h3><p>Security architecture and engineering</p></article>
+    <a class="tile" href="#vovalyx"><svg><use href="#i-shield"/></svg><h3>Co-founder, Vovalyx</h3><p>CISO &amp; QA Engineer</p></a>
     <article class="tile"><svg><use href="#i-bolt"/></svg><h3>Hackathon regular</h3><p>HackMysuru, HACKVERSE, Ideathon</p></article>
     <a class="tile hot" href="#projects"><svg><use href="#i-rocket"/></svg><h3>5 products live</h3><p>See what I've built</p></a>
   </div>
+</section>
+
+<section class="wrap studio" id="vovalyx" data-section>
+  <div class="reveal">
+    <p class="kicker label">CO-FOUNDER</p>
+    <h2 class="big">Six founders. <em>Everyone codes.</em></h2>
+    <p class="lead">I'm one of <b>six co-founders of <a class="studio-link" href="https://www.vovalyx.in/" target="_blank" rel="noopener">Vovalyx</a></b> — an independent technology studio from Mysuru building custom software, products and systems around the way institutions and businesses actually work. Everyone on the founding team codes. Our platforms run in production every day.</p>
+  </div>
+  <div class="pillars reveal">
+    <article class="tile"><span class="tag">CISO</span><h3>Security</h3><p>I lead security architecture, so access and data are protected from the first design.</p></article>
+    <article class="tile"><span class="tag">QA</span><h3>Quality engineering</h3><p>I test what we build before it ships, looking for the ways it can break.</p></article>
+    <article class="tile"><span class="tag">DEV</span><h3>Software development</h3><p>I write features alongside the rest of the founding team.</p></article>
+  </div>
+  <div class="hire reveal">
+    <div><h2>Vovalyx is hiring.</h2><b>Open roles — remote across India.</b><p>Engineering, design and internships — remote across India. Work directly with the founders and ship to production. No whiteboard puzzles.</p></div>
+    <a class="btn" href="https://www.vovalyx.in/careers.html" target="_blank" rel="noopener">SEE OPEN ROLES <svg><use href="#i-arrow"/></svg></a>
+  </div>
+  <p class="cta reveal"><a class="btn" href="vovalyx.html">Meet the team and our work →</a></p>
 </section>
 
 <section class="wrap" id="coding" data-section>
@@ -326,7 +354,7 @@ try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.docu
     <li class="reveal"><small>Year 1</small><h3>Foundations</h3><p>Started B.E. in Computer Science and Engineering. HTML, CSS, C and C++, finishing the year with an 8.0 CGPA.</p></li>
     <li class="reveal"><small>Year 2 · 2025</small><h3>Into hackathons</h3><p>Took part in HACKVERSE, Escape X and Ideathon at MIT Mysore. Learned to build fast and explain clearly.</p></li>
     <li class="reveal"><small>2026</small><h3>HackMysuru 1.0</h3><p>Built MysuruDrishti with team Code Breakers, so residents can see whether a civic complaint was really fixed.</p></li>
-    <li class="reveal"><small>Year 3 · Now</small><h3>Shipping, and CISO at YVB&amp;Co</h3><p>Leading security architecture while launching campus portals, placement and logistics platforms.</p></li>
+    <li class="reveal"><small>Year 3 · Now</small><h3>Shipping, and co-founding Vovalyx</h3><p>CISO &amp; QA Engineer, leading security architecture while launching campus portals, placement and logistics platforms.</p></li>
     <li class="reveal"><small>Next</small><h3>An internship</h3><p>Looking for a team where I can work on cloud-native systems that are secure by design.</p></li>
   </ol>
 </section>
@@ -355,6 +383,7 @@ try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.docu
     <h2 class="big">Let's Build <span class="outline">Something</span> Great.</h2>
     <p class="lead">Have a project, an internship opening or an idea to talk through? Write to me.</p>
     <p class="open"><i></i>Open to opportunities</p>
+    <p class="lead">Need a team, not just me? <a class="studio-link" href="https://www.vovalyx.in/contact.html" target="_blank" rel="noopener"><b>Send a brief to Vovalyx ↗</b></a></p>
   </div>
   <div class="cards reveal">
     <button class="card mail" id="copy" type="button"><span><small>Email</small><b>bnyashavanth@gmail.com</b><small id="copied" aria-live="polite">Click to copy</small></span><svg><use href="#i-copy"/></svg></button>
@@ -367,7 +396,9 @@ try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.docu
 </main>
 
 <div class="palace"><canvas id="palace" role="img" aria-label="Mysuru Palace drawn in light bulbs that switch on one by one"></canvas><p>Built in Mysuru</p></div>
-<footer class="wrap foot"><span>© 2026 Yashavanth B N</span><a href="#home">Back to top ↑</a></footer>
+<footer class="wrap foot"><span>© 2026 Yashavanth B N</span>
+  <nav aria-label="Studio"><b>Studio</b><a href="https://www.vovalyx.in/" target="_blank" rel="noopener">vovalyx.in ↗</a><a href="https://www.vovalyx.in/contact.html" target="_blank" rel="noopener">Start a project ↗</a><a href="https://www.vovalyx.in/careers.html" target="_blank" rel="noopener">Open roles ↗</a></nav>
+  <a href="#home">Back to top ↑</a></footer>
 <a class="float" href="mailto:bnyashavanth@gmail.com" aria-label="Email Yashavanth"><svg><use href="#i-mail"/></svg></a>
 
 <script>

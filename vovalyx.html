@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vovalyx — Yashavanth B N, Co-founder</title>
+<meta name="description" content="Vovalyx is an independent technology studio from Mysuru. Yashavanth B N is one of its six co-founders, working as CISO and QA Engineer.">
+<meta property="og:title" content="Vovalyx — Engineer your vision">
+<meta property="og:description" content="Six co-founders from Mysuru building custom software, products and systems.">
+<meta name="theme-color" content="#050506">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23e50914'/%3E%3Cpath d='M9 8l7 9 7-9M16 17v8' stroke='white' stroke-width='3.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,100..125,400..900;1,100..125,400..900&family=JetBrains+Mono:wght@400;600&family=Noto+Sans+Kannada:wght@800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#050506;--fg:#fff;--mute:#a3a3ab;--line:#ffffff1a;--card:#0f0f12;--card2:#17171b;--red:#e50914;--red-t:#ff2d3f;--glow:#e5091440;--ghost:#ffffff12;--h0:#1c1c20;--h1:#5c0d16;--h2:#98101d;--h3:#d01427;--h4:#ff3347;--mono:"JetBrains Mono",Consolas,monospace}
+[data-theme=light]{--bg:#f7f7f6;--fg:#0c0c0e;--mute:#55555e;--line:#0000001f;--card:#fff;--card2:#f0f0ef;--red-t:#cf0613;--glow:#e509142b;--ghost:#00000014;--h0:#e4e4e4;--h1:#f7b5ba;--h2:#ee7079;--h3:#e0313d;--h4:#b00410}
+*{box-sizing:border-box;margin:0}
+main{overflow-x:clip}
+html{overflow-x:clip;scroll-behavior:smooth;scroll-padding-top:96px;background:var(--bg)}
+body{font:400 16px/1.6 Archivo,"Segoe UI",Arial,sans-serif;color:var(--fg);background:radial-gradient(60vw 60vh at 100% 100%,var(--glow),transparent 70%) fixed,radial-gradient(40vw 50vh at 0 70%,var(--glow),transparent 70%) fixed,var(--bg);overflow-x:clip}
+a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}ul,ol{list-style:none;padding:0}
+svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+:focus-visible{outline:2px solid var(--red-t);outline-offset:3px;border-radius:6px}
+em{font-style:normal;color:var(--red-t)}
+.skip{position:fixed;left:16px;top:-60px;background:var(--red);color:#fff;padding:10px 16px;border-radius:8px;z-index:99}.skip:focus{top:16px}
+.wrap{width:min(1180px,100% - 48px);margin-inline:auto;padding-block:110px}
+.center{text-align:center}.center .lead{margin-inline:auto}
+h1,.big{font-weight:900;font-stretch:115%;line-height:1.04;letter-spacing:-.03em;text-wrap:balance}
+.big{font-size:clamp(2.3rem,5.4vw,4.3rem)}.slant{font-style:italic}
+.outline{color:transparent;-webkit-text-stroke:1.5px var(--mute)}
+.lead{color:var(--mute);max-width:54ch;margin-top:18px}
+h3{font-weight:800;font-stretch:108%;line-height:1.25}
+
+/* nav */
+.nav{position:fixed;z-index:50;top:16px;left:50%;translate:-50%;width:min(1180px,100% - 32px);height:62px;display:flex;align-items:center;gap:16px;padding:0 84px 0 14px;border:1px solid color-mix(in srgb,var(--red) 35%,transparent);border-radius:16px;background:linear-gradient(90deg,color-mix(in srgb,var(--red) 14%,color-mix(in srgb,var(--bg) 78%,transparent)),color-mix(in srgb,var(--bg) 78%,transparent) 60%);backdrop-filter:blur(16px)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;white-space:nowrap}
+.logo{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:var(--red);color:#fff;font-weight:900;box-shadow:0 4px 18px var(--glow)}
+.nav nav{display:flex;gap:2px;margin-left:auto}
+.nav nav a{font-size:.85rem;font-weight:600;color:var(--mute);padding:7px 11px;border-radius:9px;transition:.2s}
+.nav nav a{display:flex;align-items:center;gap:6px}.nav nav svg{width:15px;height:15px}
+@media(min-width:1021px) and (max-width:1200px){.nav nav svg{display:none}}
+.nav nav a:hover{color:var(--fg)}.nav nav a.on{color:var(--fg);background:color-mix(in srgb,var(--red) 28%,transparent)}
+.burger{display:none}
+.cord{position:absolute;right:20px;top:6px;width:44px;height:96px;touch-action:none;--p:0px}
+.string{position:absolute;left:21px;top:0;width:2px;height:calc(48px + var(--p));background:linear-gradient(#8b7a45,#e5c65b)}
+.bulb{position:absolute;left:12px;top:calc(46px + var(--p));width:20px;height:20px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff6c9,#e3b92e 55%,#8a6a10);box-shadow:0 0 18px #e3b92e80}
+.cord.back .string,.cord.back .bulb{transition:.5s cubic-bezier(.3,2.2,.5,1)}
+
+.kicker{font-size:.8rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--mute);margin-bottom:6px}
+.btn{display:inline-flex;align-items:center;gap:9px;font-weight:700;padding:12px 22px;border-radius:99px;border:1px solid var(--line);background:var(--card);white-space:nowrap;transition:.2s}
+.btn:hover{border-color:var(--red-t);transform:translateY(-2px)}.btn.red{background:var(--red);color:#fff;border-color:transparent;box-shadow:0 8px 34px var(--glow)}
+.tile{padding:22px;min-height:168px;border:1px solid var(--line);border-radius:18px;background:var(--card);display:flex;flex-direction:column;transition:.3s;position:relative}
+.tile h3{margin-top:18px}
+.tile:hover{border-color:var(--red);transform:translateY(-4px);box-shadow:inset 3px 0 var(--red),0 14px 40px var(--glow)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:24px 0 30px}
+.stats div{display:flex;flex-direction:column;background:var(--card2);border-radius:14px;padding:18px}
+.stats dd{font-size:1.9rem;font-weight:900;line-height:1.1;font-variant-numeric:tabular-nums}.stats dt{color:var(--mute);font-size:.86rem;margin-top:4px}.first dd{color:var(--red-t)}
+.stack ul,.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.stack li,.tags li{font-size:.85rem;font-weight:600;padding:5px 11px;border-radius:8px;background:var(--card2);border:1px solid var(--line)}
+.foot{display:flex;justify-content:space-between;padding-block:28px 36px;border-top:1px solid var(--line);color:var(--mute);font-size:.88rem}
+.over{position:fixed;z-index:60;inset:0 0 auto;height:3px;--s:0;pointer-events:none}.over i{position:absolute;inset:0;background:var(--red);transform-origin:left;transform:scaleX(var(--s))}
+.over b{position:absolute;left:calc(var(--s)*(100% - 16px));top:0;width:16px;height:16px;border-radius:50%;rotate:calc(var(--s)*3600deg);background:linear-gradient(90deg,transparent 41%,#fff 41% 46%,transparent 46% 54%,#fff 54% 59%,transparent 59%),radial-gradient(circle at 35% 30%,#ff5a66,#a3040f);box-shadow:0 2px 8px #0008}
+.js .big .w{display:inline-block;overflow:hidden;vertical-align:bottom;padding:.06em .05em .14em 0;margin:-.06em -.05em -.14em 0}.js .big .w>span{display:inline-block;transform:translateY(115%) rotate(6deg);transition:transform .9s cubic-bezier(.2,.9,.2,1);transition-delay:calc(var(--i)*70ms)}.js .in .big .w>span{transform:none}
+.tilt{--mx:50%;--my:50%}.tilt:before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(260px circle at var(--mx) var(--my),color-mix(in srgb,var(--red) 26%,transparent),transparent 70%)}.tilt:hover:before{opacity:1}.tilt{position:relative}
+.js .reveal{opacity:0;transform:translateY(34px);transition:opacity .8s,transform .8s cubic-bezier(.2,.8,.2,1)}.js .reveal.in{opacity:1;transform:none}
+
+/* Vovalyx page */
+[hidden]{display:none!important}
+.nav nav a{padding:7px 9px}.back{color:var(--mute);font-weight:600;font-size:.85rem}
+.wrap{padding-block:90px}
+.top{padding-top:120px;min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding-bottom:60px}
+.mark{height:clamp(110px,23vw,290px);margin:14px 0 6px}.mark canvas{width:100%;height:100%;display:block}
+.top-row{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:end}.top-row .big{font-size:clamp(2rem,4.4vw,3.5rem)}
+.top-row p{color:var(--mute);max-width:56ch}.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.why{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.why .stats{grid-template-columns:1fr 1fr;margin:0}.stats div{border:1px solid var(--line)}.stats dd{font-size:2.5rem}
+.sub{font-size:1.6rem;font-weight:900;font-stretch:112%;margin-top:72px}.sub+p{color:var(--mute);margin-top:4px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:32px}.grid.four{grid-template-columns:repeat(4,1fr)}.grid.two{grid-template-columns:1fr 1fr}
+.grid .tile{min-height:0;padding:24px}.grid .tile p{color:var(--mute);margin-top:6px}.grid .tile h3{margin-top:22px;font-size:1.2rem}
+.num{display:flex;justify-content:space-between;align-items:center;font:600 .82rem var(--mono);color:var(--red-t)}
+.num b{display:grid;place-items:center;width:46px;height:46px;border-radius:13px;background:color-mix(in srgb,var(--red) 14%,transparent);font:900 1rem Archivo,sans-serif}
+.tile .role{font-weight:700;font-size:.92rem;color:var(--fg)!important;margin-top:2px!important}
+.go{display:inline-flex;align-items:center;gap:6px;margin-top:auto;padding-top:20px;font-weight:700}.go svg{width:16px;height:16px;transition:.2s}.go:hover{color:var(--red-t)}.go:hover svg{transform:translate(2px,-2px)}
+.grid .me{background:linear-gradient(140deg,#a80610,#d80812);border-color:transparent}.me,.grid .me p,.me .role,.me .num{color:#fff!important}.me .num b{background:#ffffff2b}
+.here i{width:9px;height:9px;border-radius:50%;background:#fff;animation:here 1.8s infinite}@keyframes here{0%{box-shadow:0 0 0 0 #ffffff99}100%{box-shadow:0 0 0 12px #fff0}}
+.here{gap:12px}.here:hover{color:inherit}@media(min-width:1201px){.nav nav .home{display:none}}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;margin-top:56px;position:relative}
+.steps:before,.steps:after{content:"";position:absolute;left:0;top:7px;height:2px;width:100%;background:var(--line)}.steps:after{background:var(--red);transform-origin:left;box-shadow:0 0 14px var(--red);transition:transform 1.8s .3s cubic-bezier(.3,.7,.2,1)}.js .steps:not(.in):after{transform:scaleX(0)}
+.steps li{padding-top:38px;position:relative}.steps li:before{content:"";position:absolute;z-index:1;left:0;top:0;width:16px;height:16px;border-radius:50%;background:var(--red);border:4px solid var(--bg);box-shadow:0 0 0 1px var(--red),0 0 18px var(--red)}
+.steps small{font:600 .82rem var(--mono);color:var(--red-t)}.steps h3{font-size:1.25rem;margin:4px 0 6px}.steps p{color:var(--mute)}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-top:36px}.tabs button{padding:10px 18px;border:1px solid var(--line);border-radius:99px;background:var(--card);font-weight:700;font-size:.92rem;transition:.2s}.tabs button:hover{border-color:var(--red-t)}.tabs [aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+#apps{margin-top:22px}#apps .tile{padding:20px}#apps .tile h3{font-size:1.08rem;margin-top:16px}#apps .tile p{font-size:.92rem;margin-bottom:auto}#apps .pop{animation:pop .5s both cubic-bezier(.2,.8,.2,1);animation-delay:calc(var(--i)*35ms)}@keyframes pop{from{opacity:0;translate:0 20px;scale:.95}}
+#apps .tags{gap:6px;padding-top:4px}#apps .tags li{font-size:.76rem;padding:3px 8px}
+.need{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px;margin-top:36px;padding-top:28px;border-top:1px solid var(--line);font-size:1.25rem;font-weight:800}
+.label{color:var(--red-t);margin-bottom:14px}.studio-link{color:inherit;text-decoration:underline;text-decoration-color:var(--red);text-underline-offset:4px}.studio-link:hover{color:var(--red-t)}
+.pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:40px}.pillars .tile p{color:var(--mute);margin-top:6px}
+.tag{align-self:flex-start;margin-bottom:auto;font:600 .82rem var(--mono);color:var(--red-t);background:color-mix(in srgb,var(--red) 12%,transparent);padding:6px 11px;border-radius:8px}
+.hire{display:flex;justify-content:space-between;align-items:center;gap:36px;padding:36px;border-radius:20px;background:linear-gradient(140deg,#8f050e,#d80812);color:#fff}
+.hire h2{font-size:clamp(1.7rem,3.4vw,2.6rem);font-weight:900;font-stretch:115%;line-height:1.1}.hire b{display:block;margin-top:6px}.hire p{max-width:62ch;margin-top:8px}.hire .btn{background:#fff;color:#a80610;border-color:transparent}
+.foot{align-items:flex-start;gap:28px}.foot nav{display:flex;flex-direction:column;gap:6px}.foot nav b{color:var(--fg)}.foot a:hover{color:var(--red-t)}
+@media(max-width:1020px){.hire{flex-direction:column;align-items:flex-start}}
+@media(max-width:700px){.pillars{grid-template-columns:1fr}.hire{padding:26px 22px}.foot{flex-wrap:wrap}}
+@media(min-width:1021px) and (max-width:1200px){.back{display:none}}
+@media(max-width:1020px){
+ .nav nav{position:absolute;top:72px;left:0;right:0;display:none;flex-direction:column;padding:12px;border-radius:16px;border:1px solid var(--line);background:var(--bg)}
+ .nav.show nav{display:flex}.nav nav a{padding:12px 16px;font-size:1rem}
+ .burger{display:grid;gap:7px;margin-left:auto;padding:12px}.burger i{width:22px;height:2px;background:var(--fg);transition:.2s}
+ .show .burger i:first-child{transform:translateY(4.5px) rotate(45deg)}.show .burger i:last-child{transform:translateY(-4.5px) rotate(-45deg)}
+ .top-row,.why{grid-template-columns:1fr;gap:36px}.grid,.grid.four,.steps{grid-template-columns:1fr 1fr}
+ .steps:before,.steps:after{display:none}
+}
+@media(max-width:700px){
+ .wrap{width:calc(100% - 36px);padding-block:60px}.top{padding-top:104px;min-height:0}
+ .nav{padding-right:66px}.cord{right:10px}.back{display:none}
+ .grid,.grid.four,.grid.two,.steps{grid-template-columns:1fr}.cta .btn{flex:1;justify-content:center}.sub{margin-top:52px}
+}
+@media(prefers-reduced-motion:reduce){.js .big .w>span{transform:none!important}.over b{display:none}html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}.js .reveal{opacity:1;transform:none}}
+</style>
+<script>
+document.documentElement.classList.add('js');
+try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}
+</script>
+</head>
+<body>
+<a class="skip" href="#role">Skip to content</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="i-arrow" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></symbol></defs></svg>
+
+<header class="nav" id="nav">
+  <a class="brand" href="index.html" aria-label="Yashavanth B N, back to portfolio"><span class="logo" aria-hidden="true">Y</span>Yashavanth B N</a>
+  <a class="back" href="index.html">← Portfolio</a>
+  <button class="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu"><i></i><i></i></button>
+  <nav id="menu" aria-label="Main"><a href="#company">Company</a><a href="#role">My role</a><a href="#build">What we build</a><a href="#process">Process</a><a href="#products">Products</a><a href="#solutions">Solutions</a><a href="#careers">Careers</a><a class="home" href="index.html">← Portfolio</a></nav>
+  <button class="cord" type="button" aria-label="Switch to light mode" title="Pull for light mode"><span class="string"></span><span class="bulb"></span></button>
+</header>
+<div class="over" aria-hidden="true"><i></i><b></b></div>
+
+<main>
+<section class="wrap top" id="company" data-section>
+  <h1 class="mark"><canvas id="mark" role="img" aria-label="VOVALYX">VOVALYX</canvas></h1>
+  <div class="top-row reveal">
+    <h2 class="big">ENGINEER <em>YOUR VISION.</em></h2>
+    <div>
+      <p>Vovalyx is an independent technology studio based in India, building everywhere. We're a team of six building custom software, products and systems around the way a business actually works — not the other way around.</p>
+      <div class="cta">
+        <a class="btn red" href="https://www.vovalyx.in/" target="_blank" rel="noopener">VISIT VOVALYX.IN <svg><use href="#i-arrow"/></svg></a>
+        <a class="btn" href="https://www.vovalyx.in/contact.html" target="_blank" rel="noopener">START A PROJECT <svg><use href="#i-arrow"/></svg></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="wrap why">
+  <div class="reveal">
+    <h2 class="big">Why we <em class="slant">started.</em></h2>
+    <p class="lead">Off-the-shelf software makes you change how you work. We think it should be the other way around. Vovalyx turns the complex, manual and disconnected parts of an operation into clear systems people want to use.</p>
+  </div>
+  <dl class="stats reveal">
+    <div class="first"><dd>02</dd><dt>Core Systems Deployed</dt></div>
+    <div><dd>06+</dd><dt>Engineers &amp; Designers</dt></div>
+    <div><dd>100%</dd><dt>Independent &amp; Self-Funded</dt></div>
+    <div><dd>24H</dd><dt>Typical Reply on New Enquiries</dt></div>
+  </dl>
+</section>
+
+<section class="wrap" id="role" data-section>
+  <div class="reveal">
+    <p class="kicker label">CO-FOUNDER</p>
+    <h2 class="big">Six founders. <em>Everyone codes.</em></h2>
+    <p class="lead">I'm one of <b>six co-founders of <a class="studio-link" href="https://www.vovalyx.in/" target="_blank" rel="noopener">Vovalyx</a></b> — an independent technology studio from Mysuru building custom software, products and systems around the way institutions and businesses actually work. Everyone on the founding team codes. Our platforms run in production every day.</p>
+  </div>
+  <div class="pillars reveal">
+    <article class="tile"><span class="tag">CISO</span><h3>Security</h3><p>I lead security architecture, so access and data are protected from the first design.</p></article>
+    <article class="tile"><span class="tag">QA</span><h3>Quality engineering</h3><p>I test what we build before it ships, looking for the ways it can break.</p></article>
+    <article class="tile"><span class="tag">DEV</span><h3>Software development</h3><p>I write features alongside the rest of the founding team.</p></article>
+  </div>
+  <h3 class="sub">The founding team</h3>
+  <p>Six people, one standard. Everyone on the founding team writes code.</p>
+  <div class="grid reveal" id="team"></div>
+</section>
+
+<section class="wrap" id="build" data-section>
+  <div class="reveal"><h2 class="big">What we <em>build.</em></h2></div>
+  <div class="grid two reveal" id="kinds"></div>
+</section>
+
+<section class="wrap" id="process" data-section>
+  <div class="reveal"><h2 class="big">How we <em>work.</em></h2></div>
+  <ol class="steps reveal">
+    <li><small>01</small><h3>Understand &amp; scope</h3><p>Stakeholder interviews, workflow friction analysis and a clear MVP definition.</p></li>
+    <li><small>02</small><h3>Design &amp; architect</h3><p>UX prototypes, database schema and API design before a line of code.</p></li>
+    <li><small>03</small><h3>Build &amp; iterate</h3><p>Bi-weekly sprint demos, CI/CD and testing — the product takes shape in the open.</p></li>
+    <li><small>04</small><h3>Deploy &amp; support</h3><p>Production launch, monitoring and ongoing improvements as the work evolves.</p></li>
+  </ol>
+</section>
+
+<section class="wrap" id="products" data-section>
+  <div class="reveal"><h2 class="big">Shipped <em>products.</em></h2></div>
+  <div class="grid reveal" id="shipped"></div>
+</section>
+
+<section class="wrap" id="solutions" data-section>
+  <div class="reveal">
+    <h2 class="big">SOFTWARE <em>WE'VE BUILT</em></h2>
+    <p class="lead"><b>16 Types of business software delivered with Vovalyx.</b> Beyond the products above, the Vovalyx team has designed and shipped software across almost every kind of business system — built around how each client actually works. Client names stay confidential.</p>
+  </div>
+  <div class="tabs" id="tabs" role="group" aria-label="Filter software by category"></div>
+  <div class="grid four" id="apps"></div>
+  <p class="need"><span>Need one of these — or something new?</span><a class="btn red" href="https://www.vovalyx.in/contact.html" target="_blank" rel="noopener">START A PROJECT <svg><use href="#i-arrow"/></svg></a></p>
+</section>
+
+<section class="wrap" id="careers" data-section>
+  <div class="hire reveal">
+    <div><h2>Vovalyx is hiring.</h2><b>Open roles — remote across India.</b><p>Engineering, design and internships — remote across India. Work directly with the founders and ship to production. No whiteboard puzzles.</p></div>
+    <a class="btn" href="https://www.vovalyx.in/careers.html" target="_blank" rel="noopener">SEE OPEN ROLES <svg><use href="#i-arrow"/></svg></a>
+  </div>
+  <div class="grid reveal" id="culture"></div>
+</section>
+</main>
+
+<footer class="wrap foot"><span>© 2026 Yashavanth B N</span>
+  <nav aria-label="Studio"><b>Studio</b><a href="https://www.vovalyx.in/" target="_blank" rel="noopener">vovalyx.in ↗</a><a href="https://www.vovalyx.in/contact.html" target="_blank" rel="noopener">Start a project ↗</a><a href="https://www.vovalyx.in/careers.html" target="_blank" rel="noopener">Open roles ↗</a></nav>
+  <a href="#company">Back to top ↑</a></footer>
+
+<script>
+(() => {
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches, root = document.documentElement;
+
+/* ---------- Content: edit these lists to change the page ---------- */
+const TEAM = [
+  { mark: 'YN', name: 'Yashas N', role: 'CEO & Software Developer', text: 'Sets the product direction and ships alongside the team — building AI-enabled web products in TypeScript, Next.js and NestJS.', link: 'https://github.com/yashas1519-pixel', label: 'View GitHub' },
+  { mark: 'VD', name: 'Vishesh G Devanur', role: 'COO & Software Developer', text: 'Runs day-to-day operations and builds institutional platforms like the No-Due Portal.', link: 'https://visheshgdevanur.vercel.app/' },
+  { mark: 'BS', name: 'Bhavish S', role: 'CFO, CRO & Security Lead', text: 'Bridges code and security — building features while thinking several steps ahead about how systems get protected and hardened.', link: 'https://iambhavishs.vercel.app/' },
+  { mark: 'VP', name: 'Vinod Patel', role: 'CPO & QA Lead', text: 'Makes sure everything actually works — mapping user flows, catching edge cases and keeping quality tight before anything ships.', link: 'https://profile-5yeo.vercel.app/' },
+  { mark: 'VV', name: 'Varshith V', role: 'CTO & Full Stack Developer', text: 'Comfortable across the entire stack, moving between front end and back end to ship features end to end.', link: 'https://varshith-v.vercel.app/' },
+  { mark: 'YB', name: 'Yashavanth BN', role: 'CISO & QA Engineer', text: 'Builds features and then rigorously tests them — seeing both how something is made and how it can break.', me: true }
+];
+const KINDS = [
+  ['Digital products & web apps', 'Dashboards, portals, internal tools and public platforms — purpose-built around the people who use them.'],
+  ['ERP & business systems', 'One source of truth for student management, inventory, finance or HR, with role-aware access built in from day one.'],
+  ['Mobile & customer apps', 'Offline-first apps for iOS and Android, designed for where, when and why someone opens them.'],
+  ['Automation & hardware', 'Sensor-driven monitoring and automated workflows that remove repetitive manual work.']
+];
+const SHIPPED = [
+  { name: 'UniConv', kind: 'Productivity / SaaS', text: 'Simple, powerful document and media tools — our own product, with Free and Pro tiers.' },
+  { name: 'No-Due Portal', kind: 'EdTech · Deployed', text: 'Clearance, fines and payments in one understandable flow — in production at MIT Mysore.' },
+  { name: 'AcadOps', kind: 'EdTech · Deployed', text: "The governance-first operating system for a college's academic life." },
+  { name: 'MITM PlacePro', kind: 'EdTech', text: 'Campus placement management — admin, student and company dashboards.', link: 'https://mitm-placepro.vercel.app/' },
+  { name: 'MRF', kind: 'Research', text: 'Maharaja Research Foundation — research admissions and management portal.', link: 'https://www.mitmresearch.in/' },
+  { name: 'College ERP', kind: 'Education', text: 'Student records, attendance, marks, exams and administration as one dependable system.', link: 'https://www.vovalyx.in/knowledge.html' }
+];
+const APPS = {
+  'Operations': [
+    ['HMS', 'Hotel Management', 'Run a property from one screen — rooms, reservations and guests in sync.', 'Reservations, Check-in / out, Housekeeping, Guest billing'],
+    ['ERP', 'Business ERP', 'One source of truth for a company’s operations, end to end.', 'Purchase, Sales, Finance, Reports'],
+    ['POS', 'Billing & POS', 'Fast counter billing and invoicing that keeps every payment accounted for.', 'GST invoices, POS counter, Receipts, Payments'],
+    ['INV', 'Inventory & Stock', 'Know what is in stock, where it is and when to reorder.', 'Warehouses, Purchase orders, Low-stock alerts']],
+  'People & services': [
+    ['CRM', 'CRM & Leads', 'Capture every lead and move it through the pipeline to a closed deal.', 'Lead capture, Pipeline, Follow-ups'],
+    ['HR', 'HRMS & Payroll', 'Employees, attendance, leave and salaries without the spreadsheets.', 'Attendance, Leave, Payroll'],
+    ['HIS', 'Hospital & Clinic', 'Patient records, appointments and billing for clinics and hospitals.', 'Patient records, Appointments, Prescriptions, Billing'],
+    ['SMS', 'School Management', 'Admissions, attendance, fees and results for schools.', 'Admissions, Fees, Attendance, Results']],
+  'Commerce': [
+    ['SHOP', 'E-commerce Store', 'Online stores with catalogue, cart, payments and order tracking.', 'Catalogue, Cart & checkout, Orders'],
+    ['KOT', 'Restaurant & Café', 'From table order to kitchen to bill — one smooth flow.', 'Table orders, KOT, Kitchen display, Billing'],
+    ['BOOK', 'Booking & Appointments', 'Self-serve slot booking with scheduling and reminders.', 'Slot booking, Scheduling, Reminders'],
+    ['PROP', 'Real Estate & Property', 'Listings, tenants, rent collection and maintenance requests.', 'Listings, Tenants, Rent, Maintenance']],
+  'Apps & automation': [
+    ['GST', 'Accounting & GST', 'Ledgers, GST-ready records and financial reports.', 'Ledgers, GST, Reports'],
+    ['APP', 'Mobile Apps', 'Android and iOS apps for customers and staff.', 'Android, iOS, Offline-first'],
+    ['FLEET', 'Logistics & Fleet', 'Dispatch, deliveries and vehicles, tracked in real time.', 'Dispatch, Deliveries, Vehicle tracking'],
+    ['IOT', 'IoT & Automation', 'Sensor monitoring and automated workflows that remove manual work.', 'Sensors, Dashboards, Automation']]
+};
+const CULTURE = [
+  ['Autonomy', 'No micromanagement. You own your work from the first line of code to production.'],
+  ['Craftsmanship', 'From database indexes to UI micro-interactions, everything is engineered with intention.'],
+  ['Fast feedback', 'What you ship is used in production — you see the impact in days, not quarters.']
+];
+
+/* ---------- Render ---------- */
+const two = i => String(i + 1).padStart(2, '0'), arrow = '<svg aria-hidden="true"><use href="#i-arrow"/></svg>';
+const go = (url, text, name) => `<a class="go" href="${url}" target="_blank" rel="noopener" aria-label="${text}: ${name}">${text} ${arrow}</a>`;
+const plain = ([h, p], i) => `<article class="tile"><span class="num">${two(i)}</span><h3>${h}</h3><p>${p}</p></article>`;
+$('#team').innerHTML = TEAM.map((m, i) => `<article class="tile${m.me ? ' me' : ''}"><span class="num">${two(i)}<b aria-hidden="true">${m.mark}</b></span><h3>${m.name}</h3><p class="role">${m.role}</p><p>${m.text}</p>${m.me ? '<span class="go here">You are here <i></i></span>' : go(m.link, m.label || 'View Portfolio', m.name)}</article>`).join('');
+$('#kinds').innerHTML = KINDS.map(plain).join('');
+$('#culture').innerHTML = CULTURE.map(plain).join('');
+$('#shipped').innerHTML = SHIPPED.map(p => `<article class="tile"><span class="num">${p.kind}</span><h3>${p.name}</h3><p>${p.text}</p>${p.link ? go(p.link, 'Visit', p.name) : ''}</article>`).join('');
+$('#apps').innerHTML = Object.entries(APPS).flatMap(([cat, list]) => list.map(([code, name, text, tags]) => `<article class="tile" data-cat="${cat}"><span class="num">${code}</span><h3>${name}</h3><p>${text}</p><ul class="tags">${tags.split(', ').map(t => `<li>${t}</li>`).join('')}</ul></article>`)).join('');
+const apps = $$('#apps .tile');
+$('#tabs').innerHTML = ['All', ...Object.keys(APPS)].map((c, i) => `<button type="button" data-cat="${c}" aria-pressed="${!i}">${c} (${i ? APPS[c].length : apps.length})</button>`).join('');
+$('#tabs').onclick = e => {
+  const b = e.target.closest('button'); if (!b) return;
+  $$('#tabs button').forEach(x => x.setAttribute('aria-pressed', x === b)); let i = 0;
+  apps.forEach(a => { a.hidden = b.dataset.cat !== 'All' && a.dataset.cat !== b.dataset.cat; a.classList.remove('pop'); if (!a.hidden) a.style.setProperty('--i', i++); });
+  void $('#apps').offsetWidth; apps.forEach(a => a.classList.add('pop')); onScroll();
+};
+
+/* ---------- Nav ---------- */
+const nav = $('#nav'), burger = $('.burger');
+const menu = open => { nav.classList.toggle('show', open); burger.setAttribute('aria-expanded', open); };
+burger.onclick = () => menu(!nav.classList.contains('show'));
+$('#menu').onclick = e => { if (e.target.closest('a')) menu(false); };
+addEventListener('keydown', e => { if (e.key === 'Escape') menu(false); });
+
+/* ---------- VOVALYX drawn in dots ---------- */
+const cv = $('#mark'), g = cv.getContext('2d'), mouse = { x: -1e4, y: -1e4 };
+let dots = [], W = 0, H = 0, step = 4, raf = 0;
+function build() {
+  if (W === cv.clientWidth && H === cv.clientHeight && dots.length && !build.force) return; build.force = false;
+  W = cv.clientWidth; H = cv.clientHeight; const D = Math.min(2, devicePixelRatio || 1); cv.width = W * D; cv.height = H * D; g.setTransform(D, 0, 0, D, 0, 0);
+  step = W < 700 ? 3 : 5; const w = Math.floor(W / step), h = Math.floor(H / step), o = document.createElement('canvas'); o.width = w; o.height = h;
+  const q = o.getContext('2d', { willReadFrequently: true }); q.textAlign = 'center'; q.textBaseline = 'middle';
+  let s = h * 1.1; const font = () => q.font = `900 ${s}px Archivo,"Arial Black",sans-serif`; font(); s *= Math.min(1, w * .98 / q.measureText('VOVALYX').width); font(); q.fillText('VOVALY', w / 2 - q.measureText('X').width / 2, h / 2 + s * .04);
+  // the X is drawn in red so it can be told apart from the other letters
+  q.fillStyle = '#f00'; q.fillText('X', w / 2 + q.measureText('VOVALY').width / 2, h / 2 + s * .04);
+  const d = q.getImageData(0, 0, w, h).data, old = dots; dots = [];
+  for (let i = 0; i < w * h; i++) if (d[i * 4 + 3] > 110) {
+    const hx = (i % w) * step, hy = Math.floor(i / w) * step, p = old[dots.length];
+    dots.push({ hx, hy, x: calm ? hx : p ? p.x : Math.random() * W, y: calm ? hy : p ? p.y : Math.random() * H, vx: 0, vy: 0, k: .03 + Math.random() * .05, red: d[i * 4] > 128 || Math.random() < .03 });
+  }
+  wake();
+}
+function frame() {
+  raf = 0; let moving = 0; const css = getComputedStyle(root), s = step * .74, R = W < 700 ? 40 : 85;
+  g.clearRect(0, 0, W, H);
+  for (const red of [false, true]) {
+    g.fillStyle = css.getPropertyValue(red ? '--red-t' : '--fg');
+    for (const p of dots) if (p.red === red) {
+      if (!calm) {
+        const mx = p.x - mouse.x, my = p.y - mouse.y, d = Math.hypot(mx, my); let vx = (p.vx + (p.hx - p.x) * p.k) * .8, vy = (p.vy + (p.hy - p.y) * p.k) * .8;
+        if (d < R && d) { const f = (1 - d / R) * 5 / d; vx += mx * f; vy += my * f; }
+        p.vx = vx; p.vy = vy; p.x += vx; p.y += vy; if (Math.abs(vx) + Math.abs(vy) > .06) moving++;
+      }
+      g.fillRect(p.x, p.y, s, s);
+    }
+  }
+  cv.dataset.dots = dots.length; if (moving) wake();
+}
+function wake() { if (!raf) raf = requestAnimationFrame(frame); }
+cv.addEventListener('pointermove', e => { const r = cv.getBoundingClientRect(); mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top; wake(); });
+cv.addEventListener('pointerleave', () => { mouse.x = mouse.y = -1e4; wake(); });
+build(); addEventListener('resize', build); if (document.fonts) document.fonts.load('900 60px Archivo', 'VOVALYX').then(() => { build.force = true; build(); }).catch(() => {});
+
+/* ---------- Pull-cord theme switch ---------- */
+const cord = $('.cord'); let y0 = null, pull = 0, dragged = false;
+function label() { const next = root.dataset.theme === 'dark' ? 'light' : 'dark'; cord.setAttribute('aria-label', `Switch to ${next} mode`); cord.title = `Pull for ${next} mode`; }
+function flip() {
+  root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+  try { localStorage.setItem('theme', root.dataset.theme); } catch (e) {}
+  label(); dots.forEach(p => { p.vx += (Math.random() - .5) * 90; p.vy += (Math.random() - .5) * 90; }); wake();
+}
+const setPull = v => { pull = v; cord.style.setProperty('--p', v + 'px'); };
+cord.addEventListener('pointerdown', e => { y0 = e.clientY; dragged = false; cord.classList.remove('back'); cord.setPointerCapture(e.pointerId); });
+cord.addEventListener('pointermove', e => { if (y0 === null) return; setPull(Math.max(0, Math.min(70, e.clientY - y0))); if (pull > 6) dragged = true; });
+const drop = () => { if (y0 === null) return; y0 = null; cord.classList.add('back'); if (dragged && pull > 24) flip(); setPull(0); };
+cord.addEventListener('pointerup', drop); cord.addEventListener('pointercancel', drop);
+cord.addEventListener('click', () => { if (dragged) { dragged = false; return; } cord.classList.remove('back'); setPull(26); setTimeout(() => { cord.classList.add('back'); setPull(0); }, 110); flip(); });
+label();
+
+/* ---------- Heading, card and scroll motion ---------- */
+$$('.big').forEach(el => {
+  el.setAttribute('aria-label', el.textContent.replace(/\s+/g, ' ').trim()); el.setAttribute('role', 'heading'); el.setAttribute('aria-level', '2'); let i = 0;
+  const walk = node => [...node.childNodes].forEach(c => {
+    if (c.nodeType !== 3) return walk(c);
+    const f = document.createDocumentFragment();
+    c.textContent.split(/(\s+)/).forEach(t => { if (!t) return; if (!t.trim()) return f.append(' '); const w = document.createElement('span'), s = document.createElement('span'); w.className = 'w'; w.setAttribute('aria-hidden', 'true'); s.textContent = t; s.style.setProperty('--i', i++); w.append(s); f.append(w); });
+    c.replaceWith(f);
+  });
+  walk(el);
+});
+if (!calm && matchMedia('(hover: hover) and (min-width: 1021px)').matches) $$('.tile').forEach(el => {
+  el.classList.add('tilt');
+  el.addEventListener('pointermove', e => { const r = el.getBoundingClientRect(); el.style.setProperty('--mx', e.clientX - r.left + 'px'); el.style.setProperty('--my', e.clientY - r.top + 'px'); });
+});
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .08 });
+$$('.reveal').forEach(el => io.observe(el));
+const secs = $$('[data-section]'), links = $$('#menu a'); let tick = 0;
+function onScroll() {
+  tick = 0; const vh = innerHeight; $('.over').style.setProperty('--s', Math.min(1, scrollY / Math.max(1, root.scrollHeight - vh)).toFixed(4));
+  let on = 0; secs.forEach((s, i) => { if (s.getBoundingClientRect().top < vh * .4) on = i; });
+  if (vh + scrollY >= root.scrollHeight - 4) on = secs.length - 1;
+  links.forEach((t, i) => { t.classList.toggle('on', i === on); i === on ? t.setAttribute('aria-current', 'true') : t.removeAttribute('aria-current'); });
+}
+addEventListener('scroll', () => { if (!tick) tick = requestAnimationFrame(onScroll); }, { passive: true }); addEventListener('resize', onScroll); onScroll();
+})();
+</script>
+</body>
+</html>
