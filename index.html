@@ -194,6 +194,7 @@ h1 .ch{display:inline-block;transition:font-stretch .18s linear,transform .25s}h
 @media(max-width:1020px){.hire{flex-direction:column;align-items:flex-start}}
 @media(max-width:700px){.pillars{grid-template-columns:1fr}.hire{padding:26px 22px}.foot{flex-wrap:wrap}}
 .studio .hire{margin-top:14px}.studio .cta{margin-top:26px}
+@media(max-width:360px){.actions .btn{padding-inline:12px}}
 @media(min-width:1021px){.nav nav a{padding:7px 8px;gap:5px}}
 </style>
 <script>
@@ -434,7 +435,7 @@ const EVENTS = [
   { name: 'Ideathon', year: '2025', text: 'Idea-pitching event, Dept. of CSE, MITM', bg: '#ffd9dc', k: '#4a0309' }
 ];
 const SHOTS = [['nodue', 'No-Due Portal'], ['udyoga', 'UdyogaMITra'], ['mrf', 'MRF Research Portal'], ['ssbuild', 'SS Build'], ['pandulipi', 'Pandulipi']];
-const TECH = [['TS', 'TypeScript', '#3178c6'], ['JS', 'JavaScript', '#f7df1e', '#222'], ['Pr', 'Prisma', '#2d3748'], ['3D', 'Three.js', '#555'], ['Pw', 'Playwright', '#2e7d32'], ['CV', 'OpenCV', '#5c3ee8'], ['Re', 'React', '#61dafb', '#08242c'], ['N', 'Next.js', '#444'], ['No', 'Node.js', '#3c873a'], ['Ne', 'NestJS', '#d6153f'], ['Py', 'Python', '#ffd343', '#1d3a56'], ['Pg', 'PostgreSQL', '#336791'], ['Mo', 'MongoDB', '#10803f'], ['Tw', 'Tailwind CSS', '#0c7f9e'], ['Dk', 'Docker', '#1a6fc4'], ['aws', 'AWS', '#ff9900', '#221500'], ['Git', 'Git', '#c93a1c'], ['C++', 'C++', '#00599c'], ['H5', 'HTML', '#c4401c'], ['▲', 'Vercel', '#333']];
+const TECH = [['TS', 'TypeScript', '#3178c6'], ['JS', 'JavaScript', '#f7df1e', '#222'], ['Pr', 'Prisma', '#2d3748'], ['3D', 'Three.js', '#555'], ['Pw', 'Playwright', '#2e7d32'], ['CV', 'OpenCV', '#5c3ee8'], ['Re', 'React', '#61dafb', '#08242c'], ['N', 'Next.js', '#444'], ['No', 'Node.js', '#357a34'], ['Ne', 'NestJS', '#d6153f'], ['Py', 'Python', '#ffd343', '#1d3a56'], ['Pg', 'PostgreSQL', '#336791'], ['Mo', 'MongoDB', '#10803f'], ['Tw', 'Tailwind CSS', '#0c7f9e'], ['Dk', 'Docker', '#1a6fc4'], ['aws', 'AWS', '#ff9900', '#221500'], ['Git', 'Git', '#c93a1c'], ['C++', 'C++', '#00599c'], ['H5', 'HTML', '#c4401c'], ['▲', 'Vercel', '#333']];
 
 /* ---------- Render ---------- */
 const icon = n => `<svg><use href="#i-${n}"/></svg>`;
